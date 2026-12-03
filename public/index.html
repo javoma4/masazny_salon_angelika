@@ -449,7 +449,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="lymfomasaz-tvare">
             <h4>Kozmetická lymfomasáž tváre</h4>
             <p>Masáž len končekmi prstov, bez oleja a kozmetiky. Uľavuje pri bolestiach hlavy, únave očí a stuhnutej šiji, odstraňuje opuchy.</p>
-            <p class="meta"><span class="ph">cena podľa dohody</span></p>
+            <p class="meta">cena podľa dohody</p>
             <a class="open" href="#lymfomasaz-tvare">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Uvoľňuje bolesti hlavy, pomáha pri migrenóznych stavoch, zmierňuje očné napätie, stuhnutosť krku a ramien. Pôsobí relaxačne a protistresovo. Je to najúčinnejšia kozmetická masáž na odstránenie vačkov, jaziev, opuchov a vrások. Rýchle odplavenie únavových a odpadových látok najmä z kože a podkožia, s účinkom jej regenerácie, sa robí bez kozmetických prípravkov, krémov či oleja, teda iba dotykom prstov terapeuta na vašej tvári.</p>
@@ -788,7 +788,7 @@ html.modal-open { overflow: hidden; }
     var hero = document.getElementById('m-hero');
     hero.innerHTML = d.img.length ? '<img src="img/' + d.img[0] + '" alt="">' : '<div class="m-hero-ph">' + esc(title.textContent.trim()[0]) + '</div>';
     document.getElementById('m-facts').innerHTML = d.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
-    document.getElementById('m-prices').innerHTML = d.prices.length ? d.prices.map(function (p) { return '<tr><td>' + esc([p[0], p[1]].filter(Boolean).join(', ') || 'ošetrenie') + '</td><td class="price">' + esc(p[2]) + '</td></tr>'; }).join('') : '<tr><td colspan="2">cenu vám povieme pri objednaní</td></tr>';
+    document.getElementById('m-prices').innerHTML = d.prices.length ? d.prices.map(function (p) { return '<tr><td>' + esc([p[0], p[1]].filter(Boolean).join(', ') || 'ošetrenie') + '</td><td class="price">' + esc(p[2]) + '</td></tr>'; }).join('') : '<tr><td colspan="2">cena podľa dohody</td></tr>';
     document.getElementById('m-gallery').innerHTML = d.img.slice(1).map(function (i) { return '<img src="img/' + i + '" alt="" loading="lazy">'; }).join('');
     var full = card.querySelector('.full');
     document.getElementById('m-full').innerHTML = full ? '<h3>O masáži</h3>' + full.innerHTML : '';
