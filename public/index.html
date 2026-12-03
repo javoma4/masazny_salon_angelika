@@ -117,10 +117,15 @@ section { padding-block: 4.5rem 1rem; }
 .more summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--sun); color: #3A1F2B; font-weight: 700; line-height: 1; }
 .more[open] summary::before { content: "–"; }
 .more summary:focus-visible { outline: 3px solid var(--oil); outline-offset: 3px; border-radius: 4px; }
-.panel .more summary::before { background: var(--accent); color: #FFFFFF; }
-.panel .more > div { display: grid; gap: .6rem; margin-top: .8rem; }
-.panel .more li { text-align: left; hyphens: manual; }
-.panel .more h4 { font-size: 1rem; margin: .4rem 0 0; color: var(--fg); }
+.info-open { color: var(--accent); font-weight: 600; font-size: .92rem; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; justify-self: start; }
+.info-open::before { content: "+"; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--accent); color: #FFFFFF; font-weight: 700; line-height: 1; }
+.info-open:hover { text-decoration: underline; }
+.info-open:focus-visible { outline: 3px solid var(--oil); outline-offset: 3px; border-radius: 4px; }
+#info-modal .m-body { padding-top: 2rem; }
+.i-text { display: grid; gap: .8rem; }
+.i-text p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.i-text h4 { font-size: 1.05rem; margin: .6rem 0 0; color: var(--oil); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+.i-text ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
 .more-body { display: grid; gap: .7rem; margin-top: .8rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); border-left: 3px solid var(--sun); font-size: .95rem; }
 .more-body p { color: var(--fg); }
 .more-body h5 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--accent); margin: .4rem 0 0; }
@@ -582,9 +587,61 @@ html.modal-open { overflow: hidden; }
           <h3>Kontraindikácie</h3>
           <p>Masáž sa neodporúča pri horúčke a akútnom zápale, vážnom ochorení, tesne po jedle, pri poruchách zrážanlivosti krvi či pod vplyvom alkoholu. Lokálne sa nemasírujú poranené, zapálené alebo plesňou postihnuté miesta, zlomeniny, popáleniny a kŕčové žily.</p>
           <p>Pri tehotenstve, onkologickom ochorení alebo inom zdravotnom probléme nám to prosím povedzte pri objednaní.</p>
-          <details class="more" id="kontraindikacie">
-            <summary>Podrobný zoznam kontraindikácií</summary>
-            <div>
+          <a class="info-open" href="#kontraindikacie">Podrobný zoznam kontraindikácií</a>
+        </div>
+        <div class="panel">
+          <h3>Darčekové poukážky</h3>
+          <p>Darujte blízkym chvíľu oddychu. Poukážku na masáž si môžete kúpiť priamo v salóne.</p>
+        </div>
+        <div class="panel">
+          <h3>Pre zamestnávateľov</h3>
+          <p>Masáže pre zamestnancov môžete hradiť zo sociálneho fondu. Ako chránená dielňa vám navyše pomôžeme splniť povinný podiel zamestnávania ľudí so zdravotným postihnutím formou náhradného plnenia. Ozvite sa nám a dohodneme podmienky.</p>
+          <a class="info-open" href="#socialny-fond">Využitie sociálneho fondu</a>
+          <a class="info-open" href="#chranena-dielna">Chránená dielňa a náhradné plnenie</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Objednávky</p>
+        <h2>Kontakt</h2>
+        <p>Na masáž sa objednávajte telefonicky. Ak práve nedvíhame, pravdepodobne masírujeme a ozveme sa vám späť.</p>
+      </div>
+      <div class="contact">
+        <dl>
+          <div><dt>Telefón</dt><dd><a href="tel:+421917778843">0917 778 843</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:masaznysalon.angelika@gmail.com">masaznysalon.angelika@gmail.com</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/masazny.salon.angelika" rel="noopener">facebook.com/masazny.salon.angelika</a></dd></div>
+        </dl>
+        <dl>
+          <div><dt>Adresa</dt><dd>Masážny salón ANGELIKA<br>Hlavná 6 (vo dvore za SEHATEXOM)<br>927 01 Šaľa<br><a href="https://www.google.com/maps/search/?api=1&amp;query=48.15092565613599%2C17.873408805454158" rel="noopener">Zobraziť na mape</a></dd></div>
+          <div><dt>Otváracie hodiny</dt><dd class="ph">na objednávku</dd></div>
+          <div class="small">Angelika Mináriková · IČO 35368241 · DIČ 1039842441</div>
+        </dl>
+        <figure class="salon-photo">
+          <img src="img/salon-interier.jpg" alt="Masážna miestnosť salónu Angelika" width="1024" height="768" loading="lazy">
+          <figcaption>Náš salón nájdete vo dvore za SEHATEXOM.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="info-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-win" role="dialog" aria-modal="true" aria-labelledby="i-title" tabindex="-1">
+    <button class="modal-close" type="button" data-close aria-label="Zavrieť">×</button>
+    <div class="m-body" id="i-body"></div>
+    <div class="m-body" style="padding-top:0"><p class="m-back"><a href="#informacie" data-close>← Späť na informácie</a></p></div>
+  </div>
+</div>
+<template id="tpl-kontraindikacie">
+  <p class="eyebrow">Dobré vedieť</p>
+  <h2>Podrobný zoznam kontraindikácií</h2>
+  <div class="i-text">
               <p>Pri <strong>celkových</strong> kontraindikáciách sa masáž nevykonáva vôbec, pri <strong>miestnych</strong> sa nemasírujú len určité časti tela.</p>
               <h4>Celkové kontraindikácie</h4>
               <ul>
@@ -636,63 +693,59 @@ html.modal-open { overflow: hidden; }
                 <li>glaukóm (zelený zákal)</li>
               </ul>
             </div>
-          </details>
-        </div>
-        <div class="panel">
-          <h3>Darčekové poukážky</h3>
-          <p>Darujte blízkym chvíľu oddychu. Poukážku na masáž si môžete kúpiť priamo v salóne.</p>
-        </div>
-        <div class="panel">
-          <h3>Pre zamestnávateľov</h3>
-          <p>Masáže pre zamestnancov môžete hradiť zo sociálneho fondu. Ako chránená dielňa vám navyše pomôžeme splniť povinný podiel zamestnávania ľudí so zdravotným postihnutím formou náhradného plnenia. Ozvite sa nám a dohodneme podmienky.</p>
-          <details class="more" id="socialny-fond">
-            <summary>Využitie sociálneho fondu</summary>
-            <div>
+</template>
+<template id="tpl-socialny-fond">
+  <p class="eyebrow">Pre zamestnávateľov</p>
+  <h2>Využitie sociálneho fondu</h2>
+  <div class="i-text">
               <p>Sociálny fond tvorí zamestnávateľ pre svojich zamestnancov v pracovnom pomere. Povinnosť vytvárať ho majú aj živnostníci, ktorí zamestnávajú aspoň jedného zamestnanca. Tvorbu a čerpanie fondu upravuje zákon č. 152/1994 Z. z. o sociálnom fonde.</p>
               <p>Z fondu možno hradiť aj regeneráciu pracovnej sily zamestnancov. Využite naše masáže: pre vašu firmu to nepredstavuje náklady navyše a zamestnancom doprajete kvalitnú starostlivosť. Len zdravý zamestnanec môže v práci podať plný výkon.</p>
             </div>
-          </details>
-          <details class="more" id="chranena-dielna">
-            <summary>Chránená dielňa a náhradné plnenie</summary>
-            <div>
+</template>
+<template id="tpl-chranena-dielna">
+  <p class="eyebrow">Pre zamestnávateľov</p>
+  <h2>Chránená dielňa a náhradné plnenie</h2>
+  <div class="i-text">
               <p>Zamestnávateľ s aspoň 20 zamestnancami musí podľa zákona č. 5/2004 Z. z. o službách zamestnanosti zamestnávať určitý podiel ľudí so zdravotným postihnutím. Ak tento podiel nesplní, platí za každú chýbajúcu osobu odvod úradu práce.</p>
               <p>Namiesto odvodu môžete využiť <strong>náhradné plnenie</strong>: zadať zákazku chránenej dielni, ktorá zamestnáva ľudí so zdravotným postihnutím. Peniaze tak nezaplatíte bez úžitku, ale doprajete zamestnancom regeneráciu a podporíte zamestnávanie.</p>
-              <p>Spolupráca sa od bežnej objednávky líši len tým, že po prijatí platby vám zašleme potvrdenie o realizácii zákazky. Úradu práce, sociálnych vecí a rodiny ho spolu s kópiou objednávky (zmluvy) a dokladom o zaplatení predložíte do 31. marca nasledujúceho roka.</p>
-              <p><strong>Ako na to:</strong> po podpise zmluvy alebo prijatí objednávky vám vystavíme faktúru na dohodnutú sumu a vaši zamestnanci môžu čerpať služby z našej ponuky.</p>
+              <p>Ku každej faktúre vám v potvrdení o zadaní zákazky vyčíslime celkovú cenu práce našich zamestnancov. Túto sumu si odpočítate od odvodu za nesplnenie povinného podielu.</p>
+              <p>Spolupráca sa od bežnej objednávky líši len potvrdením, ktoré vám zašleme po prijatí platby. Príslušnému úradu práce, sociálnych vecí a rodiny potom do 31. marca nasledujúceho roka predložíte:</p>
+              <ul>
+                <li>naše potvrdenie o realizácii zákazky,</li>
+                <li>kópiu objednávky (zmluvy),</li>
+                <li>kópiu dokladu o zaplatení zákazky.</li>
+              </ul>
+              <h4>Ako na to</h4>
+              <p>Po podpise zmluvy alebo prijatí objednávky vám vystavíme faktúru na dohodnutú sumu a vaši zamestnanci môžu čerpať služby z našej ponuky.</p>
+              <p>Spolupráca vám prinesie nielen úsporu vo forme náhradného plnenia, ale aj oddýchnutých zamestnancov a dobrý pocit z podpory zamestnávania.</p>
             </div>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="kontakt">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Objednávky</p>
-        <h2>Kontakt</h2>
-        <p>Na masáž sa objednávajte telefonicky. Ak práve nedvíhame, pravdepodobne masírujeme a ozveme sa vám späť.</p>
-      </div>
-      <div class="contact">
-        <dl>
-          <div><dt>Telefón</dt><dd><a href="tel:+421917778843">0917 778 843</a></dd></div>
-          <div><dt>E-mail</dt><dd><a href="mailto:masaznysalon.angelika@gmail.com">masaznysalon.angelika@gmail.com</a></dd></div>
-          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/masazny.salon.angelika" rel="noopener">facebook.com/masazny.salon.angelika</a></dd></div>
-        </dl>
-        <dl>
-          <div><dt>Adresa</dt><dd>Masážny salón ANGELIKA<br>Hlavná 6 (vo dvore za SEHATEXOM)<br>927 01 Šaľa<br><a href="https://www.google.com/maps/search/?api=1&amp;query=48.15092565613599%2C17.873408805454158" rel="noopener">Zobraziť na mape</a></dd></div>
-          <div><dt>Otváracie hodiny</dt><dd class="ph">na objednávku</dd></div>
-          <div class="small">Angelika Mináriková · IČO 35368241 · DIČ 1039842441</div>
-        </dl>
-        <figure class="salon-photo">
-          <img src="img/salon-interier.jpg" alt="Masážna miestnosť salónu Angelika" width="1024" height="768" loading="lazy">
-          <figcaption>Náš salón nájdete vo dvore za SEHATEXOM.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-</main>
-
+</template>
+<script>
+(function () {
+  var modal = document.getElementById('info-modal'), win = modal.querySelector('.modal-win'), body = document.getElementById('i-body'), last = null;
+  function open(id) {
+    var t = document.getElementById('tpl-' + id); if (!t) return;
+    body.innerHTML = ''; body.appendChild(t.content.cloneNode(true));
+    var h = body.querySelector('h2'); if (h) h.id = 'i-title';
+    last = document.activeElement; modal.hidden = false;
+    document.documentElement.classList.add('modal-open'); win.scrollTop = 0; win.focus();
+  }
+  function close() {
+    if (modal.hidden) return;
+    modal.hidden = true; document.documentElement.classList.remove('modal-open');
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (last && last.focus) last.focus();
+  }
+  function route() { var h = location.hash.slice(1); if (h && document.getElementById('tpl-' + h)) open(h); else close(); }
+  modal.addEventListener('click', function (e) { var a = e.target.closest('[data-close]'); if (a) { e.preventDefault(); close(); if (a.getAttribute('href') === '#informacie') document.getElementById('informacie').scrollIntoView(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.querySelectorAll('.info-open').forEach(function (a) {
+    a.addEventListener('click', function (e) { var id = a.getAttribute('href').slice(1); if (location.hash.slice(1) === id) { e.preventDefault(); open(id); } });
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
 <div class="modal" id="modal" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-win" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
