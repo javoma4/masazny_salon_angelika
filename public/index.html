@@ -117,6 +117,10 @@ section { padding-block: 4.5rem 1rem; }
 .more summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--sun); color: #3A1F2B; font-weight: 700; line-height: 1; }
 .more[open] summary::before { content: "–"; }
 .more summary:focus-visible { outline: 3px solid var(--oil); outline-offset: 3px; border-radius: 4px; }
+.panel .more summary::before { background: var(--accent); color: #FFFFFF; }
+.panel .more > div { display: grid; gap: .6rem; margin-top: .8rem; }
+.panel .more li { text-align: left; hyphens: manual; }
+.panel .more h4 { font-size: 1rem; margin: .4rem 0 0; color: var(--fg); }
 .more-body { display: grid; gap: .7rem; margin-top: .8rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); border-left: 3px solid var(--sun); font-size: .95rem; }
 .more-body p { color: var(--fg); }
 .more-body h5 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--accent); margin: .4rem 0 0; }
@@ -578,6 +582,61 @@ html.modal-open { overflow: hidden; }
           <h3>Kontraindikácie</h3>
           <p>Masáž sa neodporúča pri horúčke a akútnom zápale, vážnom ochorení, tesne po jedle, pri poruchách zrážanlivosti krvi či pod vplyvom alkoholu. Lokálne sa nemasírujú poranené, zapálené alebo plesňou postihnuté miesta, zlomeniny, popáleniny a kŕčové žily.</p>
           <p>Pri tehotenstve, onkologickom ochorení alebo inom zdravotnom probléme nám to prosím povedzte pri objednaní.</p>
+          <details class="more" id="kontraindikacie">
+            <summary>Podrobný zoznam kontraindikácií</summary>
+            <div>
+              <p>Pri <strong>celkových</strong> kontraindikáciách sa masáž nevykonáva vôbec, pri <strong>miestnych</strong> sa nemasírujú len určité časti tela.</p>
+              <h4>Celkové kontraindikácie</h4>
+              <ul>
+                <li>akútne zápalové ochorenia, horúčka a infekčné stavy</li>
+                <li>stavy vyžadujúce prísny pokoj na lôžku</li>
+                <li>celková telesná vyčerpanosť a stavy ohrozujúce život (zlyhávanie životne dôležitých orgánov, komplikácie nádorových ochorení, pokročilá ateroskleróza a pod.)</li>
+                <li>bezprostredne po jedle (hlavný chod)</li>
+                <li>závažnejšie krvácavé stavy (hemofília, leukémia a pod.)</li>
+                <li>generalizované nádorové ochorenia</li>
+                <li>zápalové alebo krvácavé ochorenia brušnej dutiny (zápal slepého čreva či žlčníka, vred žalúdka alebo dvanástnika, nádory tráviaceho traktu a pod.)</li>
+                <li>poranenia brušnej dutiny</li>
+                <li>opilosť, vplyv psychotropných látok, akútne psychózy</li>
+              </ul>
+              <h4>Miestne kontraindikácie</h4>
+              <ul>
+                <li>miesta s hnisavým alebo plesňovým ochorením</li>
+                <li>zapálené kĺby (akútny reumatizmus, dekompenzované artrózy, akútny záchvat dny a pod.)</li>
+                <li>krvácajúce poranenia, rozsiahlejšie pomliaždeniny, zlomeniny, pohryzenia a uštipnutia</li>
+                <li>popáleniny, oparenia a poleptané miesta</li>
+                <li>kŕčové žily, zápaly žíl, vredy predkolenia</li>
+                <li>opuchy nejasného pôvodu</li>
+                <li>zväčšené lymfatické uzliny, nádory, bradavice, znamienka a zapálené alebo vredové miesta</li>
+                <li>brucho počas tehotenstva, v šestonedelí a pri menštruácii</li>
+                <li>brucho pri plnom močovom mechúre, úpornej zápche, hnačke alebo akútnom ochorení žlčníka</li>
+                <li>pohlavné orgány a prsia u žien</li>
+              </ul>
+              <h4>Banková masáž</h4>
+              <ul>
+                <li>hemofília (krvácavosť), krehké cievy</li>
+                <li>leukémia a nádorové ochorenia</li>
+                <li>a všetky kontraindikácie klasickej masáže</li>
+              </ul>
+              <h4>Masáž lávovými kameňmi</h4>
+              <ul>
+                <li>infekčné choroby (žltačka, HIV, bradavice a pod.)</li>
+                <li>plesňové ochorenia</li>
+                <li>vysoký krvný tlak, kŕčové žily</li>
+                <li>otvorené rany a modriny, slnečné popáleniny, zápaly</li>
+                <li>precitlivenosť na teplo</li>
+                <li>nedávne operácie</li>
+              </ul>
+              <h4>Lymfomasáž</h4>
+              <ul>
+                <li>horúčkovité a vírusové ochorenia (chrípka, horúčka a pod.)</li>
+                <li>ťažké srdcovo-cievne ochorenia</li>
+                <li>opuchy spôsobené ochorením srdca, pečene alebo obličiek</li>
+                <li>akútne žilové ochorenie</li>
+                <li>neliečené nádorové a zhubné ochorenie</li>
+                <li>glaukóm (zelený zákal)</li>
+              </ul>
+            </div>
+          </details>
         </div>
         <div class="panel">
           <h3>Darčekové poukážky</h3>
@@ -585,7 +644,23 @@ html.modal-open { overflow: hidden; }
         </div>
         <div class="panel">
           <h3>Pre zamestnávateľov</h3>
-          <p>Masáže pre zamestnancov môžete hradiť zo sociálneho fondu podľa zákona č. 152/1994 Z. z. Ozvite sa nám a dohodneme podmienky.</p>
+          <p>Masáže pre zamestnancov môžete hradiť zo sociálneho fondu. Ako chránená dielňa vám navyše pomôžeme splniť povinný podiel zamestnávania ľudí so zdravotným postihnutím formou náhradného plnenia. Ozvite sa nám a dohodneme podmienky.</p>
+          <details class="more" id="socialny-fond">
+            <summary>Využitie sociálneho fondu</summary>
+            <div>
+              <p>Sociálny fond tvorí zamestnávateľ pre svojich zamestnancov v pracovnom pomere. Povinnosť vytvárať ho majú aj živnostníci, ktorí zamestnávajú aspoň jedného zamestnanca. Tvorbu a čerpanie fondu upravuje zákon č. 152/1994 Z. z. o sociálnom fonde.</p>
+              <p>Z fondu možno hradiť aj regeneráciu pracovnej sily zamestnancov. Využite naše masáže: pre vašu firmu to nepredstavuje náklady navyše a zamestnancom doprajete kvalitnú starostlivosť. Len zdravý zamestnanec môže v práci podať plný výkon.</p>
+            </div>
+          </details>
+          <details class="more" id="chranena-dielna">
+            <summary>Chránená dielňa a náhradné plnenie</summary>
+            <div>
+              <p>Zamestnávateľ s aspoň 20 zamestnancami musí podľa zákona č. 5/2004 Z. z. o službách zamestnanosti zamestnávať určitý podiel ľudí so zdravotným postihnutím. Ak tento podiel nesplní, platí za každú chýbajúcu osobu odvod úradu práce.</p>
+              <p>Namiesto odvodu môžete využiť <strong>náhradné plnenie</strong>: zadať zákazku chránenej dielni, ktorá zamestnáva ľudí so zdravotným postihnutím. Peniaze tak nezaplatíte bez úžitku, ale doprajete zamestnancom regeneráciu a podporíte zamestnávanie.</p>
+              <p>Spolupráca sa od bežnej objednávky líši len tým, že po prijatí platby vám zašleme potvrdenie o realizácii zákazky. Úradu práce, sociálnych vecí a rodiny ho spolu s kópiou objednávky (zmluvy) a dokladom o zaplatení predložíte do 31. marca nasledujúceho roka.</p>
+              <p><strong>Ako na to:</strong> po podpise zmluvy alebo prijatí objednávky vám vystavíme faktúru na dohodnutú sumu a vaši zamestnanci môžu čerpať služby z našej ponuky.</p>
+            </div>
+          </details>
         </div>
       </div>
     </div>
