@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="img/silueta.png">
+<title>Masážny salón Angelika</title>
+<meta name="description" content="Masážny salón Angelika v Šali – klasické, relaxačné, lymfatické masáže, maderoterapia a masáže tváre. Hlavná 6, Šaľa. Tel. 0917 778 843.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single column; cheerful pink-to-orange hero with a sun disc and the white logo; services grouped by body area; price list as a treatment menu. */
+:root {
+  --bg: #FFFFFF;
+  --surface: #FFF6F9;
+  --fg: #3A1F2B;
+  --muted: #7A5864;
+  --line: #F3D9DF;
+  --accent: #D02F6B;
+  --oil: #A0527E;
+  --sun: #FFFFFF;
+  --band: #F06292;
+  --band2: #FFE082;
+  --band-fg: #3A1F2B;
+  --note-bg: #FFF1C2;
+  --note-fg: #7A5200;
+  --logo-filter: none;
+  --brand-ink: #6E3A16;
+  --font-display: "Marcellus", "Palatino Linotype", Georgia, serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step-1: 1.25rem;
+  --step-2: 1.6rem;
+  --step-3: 2.2rem;
+  --step-4: clamp(2.3rem, 5.5vw, 3.5rem);
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E1418; --surface: #2A1C22; --fg: #F8E9EE; --muted: #C9A9B5; --line: #45303A;
+    --accent: #FF7AA8; --oil: #F4A6C6; 
+    --note-bg: #3A2E12; --note-fg: #FFD98A; --logo-filter: brightness(0) invert(1); --brand-ink: #F3D9C4; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1E1418; --surface: #2A1C22; --fg: #F8E9EE; --muted: #C9A9B5; --line: #45303A;
+  --accent: #FF7AA8; --oil: #F4A6C6; 
+  --note-bg: #3A2E12; --note-fg: #FFD98A; --logo-filter: brightness(0) invert(1); --brand-ink: #F3D9C4; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1rem; line-height: 1.65; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--oil); outline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1080px; margin-inline: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.ph { border-bottom: 0; }
+
+
+header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: .6rem 1rem; padding-block: .8rem; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-size: var(--step-1); color: var(--fg); text-decoration: none; line-height: 1.1; }
+.brand small { display: block; font-family: var(--font-body); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; }
+nav a { color: var(--fg); text-decoration: none; font-weight: 500; font-size: .95rem; }
+nav a:hover { color: var(--accent); }
+
+.hero { background: linear-gradient(125deg, var(--band) 0%, var(--band-mid, color-mix(in srgb, var(--band) 50%, var(--band2))) 50%, var(--band2) 100%); color: var(--band-fg); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; width: 420px; height: 420px; right: -140px; top: -160px; border-radius: 50%; background: var(--glow, var(--sun)); opacity: .35; pointer-events: none; }
+.hero .wrap { position: relative; z-index: 1; }
+.brand { color: var(--accent); }
+.group > h3 { color: var(--accent); }
+.section-head .eyebrow, .about .eyebrow { color: var(--oil); }
+.service { border-top-color: color-mix(in srgb, var(--accent) 25%, var(--line)); }
+.panel { border-top: 4px solid var(--sun); }
+.hero .wrap { padding-block: 3.5rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; }
+.hero h1 { font-size: var(--step-4); }
+.hero p.lead { margin-top: 1.1rem; font-size: 1.1rem; max-width: 40ch; opacity: .92; }
+.hero .eyebrow { color: var(--band-fg); opacity: .75; margin-bottom: .8rem; }
+.cta { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.8rem; }
+.btn { display: inline-block; padding: .8rem 1.3rem; border-radius: 999px; font-weight: 600; text-decoration: none; border: 1.5px solid transparent; }
+.btn.primary { background: var(--sun); color: #3A1F2B; }
+.btn.ghost { border-color: currentColor; color: var(--band-fg); }
+.hero figure { margin: 0; min-width: 0; }
+.hero figure img { border-radius: var(--radius); aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.hero figcaption { font-size: .82rem; opacity: .7; margin-top: .5rem; }
+.facts { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2rem; padding-top: 1.4rem; border-top: 1px solid color-mix(in srgb, var(--band-fg) 25%, transparent); }
+.facts span { display: block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.facts strong { font-weight: 500; }
+
+section { padding-block: 4.5rem 1rem; }
+.section-head { display: grid; gap: .6rem; margin-bottom: 2rem; max-width: 64ch; }
+.section-head h2 { font-size: var(--step-3); }
+.section-head p { color: var(--muted); }
+
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; }
+.about .text { display: grid; gap: 1rem; min-width: 0; max-width: 62ch; }
+.about .text p { color: var(--muted); }
+.about .text p:first-of-type { color: var(--fg); font-size: 1.1rem; }
+.about img { border-radius: var(--radius); aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+
+.group + .group { margin-top: 2.6rem; }
+.group > h3 { font-size: var(--step-2); margin-bottom: .4rem; }
+.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; }
+.service { padding-block: 1.2rem; border-top: 1px solid var(--line); display: grid; gap: .35rem; min-width: 0; align-content: start; }
+.service h4 { font-family: var(--font-display); font-weight: 400; font-size: var(--step-1); margin: 0; }
+.service p { color: var(--muted); }
+.service .meta { font-size: .85rem; color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+.service .meta em { font-style: normal; color: var(--oil); }
+.more summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: .92rem; list-style: none; display: inline-flex; align-items: center; gap: .35rem; margin-top: .2rem; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary::before { content: "+"; display: inline-grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: var(--sun); color: #3A1F2B; font-weight: 700; line-height: 1; }
+.more[open] summary::before { content: "–"; }
+.more summary:focus-visible { outline: 3px solid var(--oil); outline-offset: 3px; border-radius: 4px; }
+.more-body { display: grid; gap: .7rem; margin-top: .8rem; padding: 1rem 1.1rem; background: var(--surface); border-radius: var(--radius); border-left: 3px solid var(--sun); font-size: .95rem; }
+.more-body p { color: var(--fg); }
+.more-body h5 { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; color: var(--accent); margin: .4rem 0 0; }
+.more-body ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .2rem; }
+.badge { display: inline-block; font-family: var(--font-body); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--oil); border: 1px solid currentColor; border-radius: 999px; padding: .05rem .5rem; margin-left: .4rem; vertical-align: middle; }
+
+.photo-strip { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.photo-strip img { border-radius: var(--radius); width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 7; }
+.photo-strip img + img { aspect-ratio: auto; }
+
+.table-scroll { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+table.prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 420px; }
+.prices th, .prices td { text-align: left; padding: .6rem 1.1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prices thead th { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.prices .cat th { font-family: var(--font-display); font-weight: 400; font-size: 1.1rem; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--fg); letter-spacing: 0; text-transform: none; }
+.prices td.time { color: var(--muted); white-space: nowrap; }
+.prices td.price { text-align: right; white-space: nowrap; font-weight: 700; color: var(--accent); }
+.prices th.price { text-align: right; }
+.prices tr.cont td { border-top: 0; }
+.prices tbody tr:last-child td { border-bottom: 0; }
+.price-notes { margin-top: 1rem; color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; }
+
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem; display: grid; gap: .8rem; align-content: start; min-width: 0; }
+.panel h3 { font-size: var(--step-2); }
+.panel p, .panel li { color: var(--muted); }
+.panel ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .4rem; }
+
+.contact { display: grid; grid-template-columns: 1fr 1fr 1.1fr; gap: 2.5rem; align-items: start; }
+.salon-photo { margin: 0; min-width: 0; }
+.salon-photo img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+.salon-photo figcaption { font-size: .85rem; color: var(--muted); margin-top: .4rem; }
+@media (max-width: 1000px) and (min-width: 801px) { .contact { grid-template-columns: 1fr 1fr; } .salon-photo { grid-column: 1 / -1; } }
+.contact dl { margin: 0; display: grid; gap: 1.1rem; }
+.contact dt { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.contact dd { margin: .15rem 0 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+.contact .small { font-size: .92rem; color: var(--muted); }
+
+footer { margin-top: 4.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+footer .wrap { padding-block: 2rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+footer .esf { background: #FFFFFF; border-radius: 6px; padding: .4rem; max-width: 300px; }
+
+@media (max-width: 800px) {
+  .hero .wrap, .about, .services, .duo, .contact, footer .wrap, .photo-strip { grid-template-columns: 1fr; }
+  .hero .wrap { padding-block: 2.5rem; }
+  section { padding-block: 3.2rem .5rem; }
+}
+
+/* Logo */
+.brand { display: inline-flex; align-items: center; gap: .7rem; }
+header.site .wrap { justify-content: flex-end; }
+.brand img { height: 40px; width: auto; filter: var(--logo-filter); }
+.brand span { color: var(--brand-ink); }
+.brand small { color: var(--muted); }
+.hero-logo { width: 100%; max-width: 440px; height: auto; justify-self: center; }
+@media (max-width: 800px) { .hero-logo { max-width: 260px; order: -1; justify-self: start; } }
+/* Justified running text */
+.about .text p, .service > p:not(.meta), .panel p, .panel li, .m-full p, .m-lead, .m-facts dd, .section-head p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+/* Service cards as links to detail */
+.service { cursor: pointer; border-radius: var(--radius); padding: 1.2rem; margin: .4rem -1.2rem; border-top: 0; transition: background .15s; }
+.service:hover { background: var(--surface); }
+.thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin-bottom: .4rem; height: auto; }
+.thumb-ph { display: grid; place-items: center; background: linear-gradient(125deg, var(--band), var(--band2)); color: var(--band-fg); font-family: var(--font-display); font-size: 3rem; }
+.open { font-weight: 600; font-size: .92rem; text-decoration: none; display: inline-flex; gap: .4rem; align-items: center; margin-top: .2rem; }
+.open::after { content: "→"; }
+.open:hover { text-decoration: underline; }
+/* Modal */
+[hidden] { display: none !important; }
+html.modal-open { overflow: hidden; }
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+.modal-backdrop { position: absolute; inset: 0; background: color-mix(in srgb, #3A1F2B 55%, transparent); }
+.modal-win { position: relative; width: min(860px, 100%); max-height: 100%; overflow-y: auto; background: var(--bg); color: var(--fg); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.3); outline: none; }
+@media (prefers-reduced-motion: no-preference) { .modal-win { animation: pop .22s ease-out; } @keyframes pop { from { transform: translateY(12px); opacity: .6; } to { transform: none; opacity: 1; } } }
+.modal-close { position: sticky; top: 10px; float: right; margin: 10px 10px -54px 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sun); color: #3A1F2B; font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.modal-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.m-hero img, .m-hero-ph { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; height: auto; }
+.m-hero-ph { display: grid; place-items: center; background: linear-gradient(125deg, var(--band), var(--band2)); color: var(--band-fg); font-family: var(--font-display); font-size: 4rem; }
+.m-body { padding: 1.6rem clamp(16px, 4vw, 2.4rem) 2rem; display: grid; gap: 1rem; }
+.m-body h2 { font-size: var(--step-3); color: var(--accent); }
+.m-body h2 .badge { font-size: .7rem; }
+.m-lead { font-size: 1.1rem; }
+.m-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1.5rem; align-items: start; }
+.m-facts { margin: 0; display: grid; gap: .9rem; min-width: 0; }
+.m-facts dt { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--oil); font-weight: 700; }
+.m-facts dd { margin: .15rem 0 0; }
+.m-side { background: var(--surface); border-radius: var(--radius); border-top: 4px solid var(--sun); padding: 1.2rem; display: grid; gap: .8rem; min-width: 0; }
+.m-side h3 { font-size: var(--step-1); }
+.m-side .btn { text-align: center; }
+.m-note { font-size: .85rem; color: var(--muted); }
+.m-prices { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.m-prices td { padding: .4rem 0; border-bottom: 1px solid var(--line); }
+.m-prices td.price { text-align: right; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.m-gallery:empty { display: none; }
+.m-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .8rem; }
+.m-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; height: auto; }
+.m-full:empty { display: none; }
+.m-full { display: grid; gap: .8rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.m-full h3 { font-size: var(--step-2); }
+.m-full h5 { font-family: var(--font-display); font-weight: 400; font-size: 1.15rem; color: var(--accent); margin: .4rem 0 0; }
+.m-full ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .2rem; columns: 2; display: block; }
+.m-full li { break-inside: avoid; margin-bottom: .2rem; }
+.m-back a { font-weight: 600; }
+@media (max-width: 700px) { .m-grid { grid-template-columns: 1fr; } .m-full ul { columns: 1; } .service { margin-inline: 0; padding-inline: .6rem; } }
+.privacy { border-top: 1px solid var(--line); padding-block: 1.5rem 0; display: grid; gap: .6rem; max-width: 70ch; }
+.privacy h2 { font-size: var(--step-1); color: var(--fg); }
+.privacy p { text-align: justify; hyphens: auto; }
+.cookie-bar { position: fixed; z-index: 40; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); margin-inline: auto; max-width: 640px; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: space-between; background: var(--surface); color: var(--fg); border: 1px solid var(--line); border-top: 4px solid var(--sun); border-radius: 12px; padding: .9rem 1.1rem; box-shadow: 0 10px 30px rgba(58,31,43,.18); }
+.cookie-bar p { margin: 0; font-size: .95rem; }
+.m-side .btn.primary, .cookie-bar .btn.primary { background: var(--accent); color: #FFFFFF; }
+.cookie-bar .btn { padding: .55rem 1.1rem; cursor: pointer; font: inherit; font-weight: 600; }
+.hero-logo.on-light { display: block; }
+</style>
+</head>
+<body>
+
+<div lang="sk">
+
+<header class="site">
+  <div class="wrap">
+        <nav aria-label="Hlavná navigácia">
+      <ul>
+        <li><a href="#masaze">Masáže</a></li>
+        <li><a href="#cennik">Cenník</a></li>
+        <li><a href="#informacie">Informácie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Masážny salón v Šali</p>
+        <h1>Oddych, relax a starostlivosť o vaše telo</h1>
+        <p class="lead">Klasické a relaxačné masáže, lymfodrenáž, maderoterapia aj masáže tváre a hlavy. Na masáž sa objednáte telefonicky.</p>
+        <div class="cta">
+          <a class="btn primary" href="tel:+421917778843">Zavolať 0917 778 843</a>
+          <a class="btn ghost" href="#cennik">Cenník</a>
+        </div>
+        <div class="facts">
+          <div><span>Adresa</span><strong>Hlavná 6, 927 01 Šaľa</strong></div>
+          <div><span>Otvorené</span><strong class="ph">na objednávku</strong></div>
+        </div>
+      </div>
+      <img class="hero-logo on-light" src="img/logo.png" alt="Angelika, masážny salón" width="1000" height="435">
+    </div>
+  </div>
+
+  <section id="o-nas">
+    <div class="wrap about">
+      <div class="text">
+        <p class="eyebrow">Vitajte</p>
+        <p>Nájdite si chvíľku času a doprajte si oddych, relax a starostlivosť o svoje telo. Na výber je mnoho masáží a skrášľovacích procedúr. Našim najväčším prianím je, aby od nás klient odchádzal spokojný, odpočinutý, nielen s krásnym telom, ale aj so spokojnou dušou.</p>
+        <p>Masáž je najstarší a najjednoduchší spôsob liečby. Uvoľňuje svalové napätie, zvyšuje energetickú hladinu a pomáha pri regenerácii. Stimuluje krvný obeh, posilňuje imunitný systém a navodzuje pocit pohody.</p>
+        <p>Každá masáž má iný účinok. Pomalá masáž s jemným tlakom upokojuje, rýchla masáž povzbudzuje. Ide hlavne o výber hmatov, ich počet, frekvenciu a tlak, ktoré dokážu stimulovať či uvoľňovať svaly a zlepšovať krvný a lymfatický obeh.</p>
+      </div>
+      <img src="img/relax.jpg" alt="Relaxačná masáž" width="1600" height="630">
+    </div>
+  </section>
+
+  <section id="masaze">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Ponuka</p>
+        <h2>Masáže a ošetrenia</h2>
+        <p>Čiastočná masáž je vhodná hlavne vtedy, ak chcete riešiť konkrétny problém, napríklad bolesť chrbta, šije či opuchy nôh. Masáž celého tela je vhodná ako prevencia a na udržiavanie celkového dobrého zdravotného stavu. Každá masáž má svoje špecifiká a každá je svojím spôsobom príjemná. Prečítajte si o každej a vyberte si tú, ktorá vám vyhovuje najviac, alebo nás kontaktujte a radi vám vyberieme tú najvhodnejšiu.</p>
+      </div>
+
+      <div class="group">
+        <h3>Masáže tela</h3>
+        <div class="services">
+          <article class="service" id="klasicka-masaz">
+            <h4>Klasická masáž</h4>
+            <p>Najrozšírenejšia forma masáže s hlbokým relaxačným a protistresovým účinkom. Uvoľní svaly stuhnuté jednostrannou záťažou, najmä v okolí chrbtice.</p>
+            <p class="meta">čiastočná 45 min · celotelová 60 – 120 min · od <em>30 €</em></p>
+            <a class="open" href="#klasicka-masaz">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Masáž alebo masírovanie je súčasť mechanoterapie; sústava hmatov, ktorými sa mechanicky dráždia periférne nervy, cievy a svaly. Cieľom je zvýšenie funkčnej zdatnosti, odstránenie únavy alebo liečenie.</p>
+              <p>Masáž predstavuje pôsobenie na telo a manipuláciu s telom pomocou tlakov, vykonáva sa ručne alebo pomocou mechanických pomôcok. Cieľové tkanivá môžu byť svaly, šľachy, väzy, koža, kĺby alebo iné spojivové tkanivá, ako aj lymfatické uzliny alebo orgány tráviaceho systému. Masáž môže byť aplikovaná rukami, prstami, lakťami, kolenami, predlaktím a chodidlami. Existuje viac ako sto rôznych známych masážnych techník.</p>
+              <p>Klasická masáž je najviac používaná pre širokú škálu liečebných účinkov a zároveň pre malú záťaž organizmu. Používa sa pri nej sústava hmatov, kedy nie je dôležité dodržiavať sled hmatov ako pri reflexnej masáži a masér sa môže viac zamerať na miesta, ktoré potrebujú najviac rozmasírovať. Pôsobením na mäkké časti tela masáž prináša hĺbkové uvoľnenie, odstraňuje únavu a preťaženosť, uvoľňuje svalové napätie, pozitívne pôsobí proti stresu. Výsledkom preto nie je len uvoľnenie a oddych, ale tiež posilnenie zdravia, psychická rovnováha a zvýšená odolnosť organizmu.</p>
+              <p>Klasická masáž je najúčinnejším prostriedkom pri liečbe a prevencii stuhnutých svalov v dôsledku jednostrannej záťaže určitých partií tela, predovšetkým svalov okolo chrbtice. Najčastejšie príznaky stuhnutých svalov okolo chrbtice bývajú bolesti hlavy, pískanie a šumenie v ušiach, závraty, tŕpnutie a vystreľovanie bolesti do horných a dolných končatín, do hrudníka atď. Najrizikovejšou skupinou bývajú ľudia, ktorí pri svojej práci jednostranne zaťažujú určitú partiu tela, napr. sedavé zamestnanie za počítačom, vodiči, krajčírky atď. Jednoducho povedané, čím menej prirodzeného pohybu, tým viac problémov s chrbticou.</p>
+              <p>Klasická masáž by sa mala stať neoddeliteľnou súčasťou života každého človeka.</p>
+            </div>
+          </article>
+          <article class="service" id="lavove-kamene">
+            <h4>Masáž lávovými kameňmi</h4>
+            <p>Teplo sálajúce z vulkanických kameňov preniká hlboko do stuhnutých svalov. Spojenie tepla a masáže navodí hlboké uvoľnenie.</p>
+            <p class="meta">60 min · <em>42 €</em></p>
+            <a class="open" href="#lavove-kamene">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Máloktorá masáž dokáže navodiť tak príjemné pocity ako masáž horúcimi lávovými kameňmi. Tento typ masáže svojimi účinkami dokáže uspokojiť aj tých najnáročnejších klientov. Predstavte si teplo sálajúce z vulkanických kameňov, ktoré preniká hlboko do vašich stuhnutých svalov kombinované s masážou. Ide o dokonalé uvoľnenie tela a mysle, zbavuje stresu a napätia, výborne stimuluje krvný obeh a lymfatický systém.</p>
+              <p>O blahodarných účinkoch kameňov vedeli už pred 5000 rokmi starí Číňania a Mayovia. Masáže pomocou teplých kameňov či prikladanie vzácnych kameňov na telo boli obľúbené aj u starých Inkov, Indiánov, v Mezopotámii a Indii. Táto masáž má tiež dlhoročnú tradíciu na Havajských ostrovoch.</p>
+              <p>Sila lávových kameňov vznikala už v lone sopky, odkiaľ bola horúca hmota vyvrhnutá a na povrchu následne ochladená, čím sa v kameni uzavreli liečivé energetické vibrácie. Lávové kamene vulkanického pôvodu používané na masáž sú hladké a majú rôzne veľkosti. Nahrievajú sa v špeciálnej nádobe, niektoré sa len prikladajú na určité body na tele, ostatnými sa masíruje celé telo.</p>
+              <p>Horúce lávové kamene teplom telo uvoľnia a svaly sa stanú poddajnejšími k rozmasírovaniu. Samotná masáž prebieha s využitím rúk a priamo lávovými kameňmi. Najviac túto masáž oceníte v chladných obdobiach, kedy telo stráca energiu. Prehriatie horúcimi kameňmi je pociťované ako príval novej energie. Pri dlhodobejšom pôsobení lávových kameňov sa človek začína potiť, čím sa prečisťuje organizmus a zbavuje sa škodlivých látok. Po terapii je dôležité doplniť tekutiny, najlepšie čistú vodu alebo čaj (zelený, lapacho, bylinkové zmesi na prečistenie).</p>
+            </div>
+          </article>
+          <article class="service" id="bankova-masaz">
+            <h4>Banková masáž</h4>
+            <p>Podtlakové banky uvoľňujú hlboké vrstvy svalov, podporujú prekrvenie a odtok lymfy.</p>
+            <p class="meta">45 / 60 min · od <em>30 €</em></p>
+            <a class="open" href="#bankova-masaz">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Bankovanie je alternatívna liečiteľská metóda, ktorá využíva spojenie akupunktúrnych dráh s vnútornými orgánmi. Na terapiu sa používajú sklenené banky, ktoré vyzerajú ako guľaté sklenené poháriky. Metóda funguje na systéme vákua. Sklenená banka sa mierne nahreje a priložením na pokožku sa prisaje na priložené miesto. Pôsobením podtlaku dochádza k popraskaniu drobných kapilár s malými krvnými výronmi. Výrony pripomínajú modriny, ktoré sú však hlbšie ako tie bežné.</p>
+              <p>Účinky bankovania pôsobia na celé telo. Prečisťuje sa krv, zlepšuje obeh, obnovujú sa funkcie nervového systému. Lokálne pôsobí na odstránenie bolesti a uvoľňuje spazmy. Výronom krvi a lymfy sa do podkožných tkanív uvoľní tlak nad postihnutým miestom a zlepší sa v jeho okolí prekrvenie. Takto sa začínajú procesy, ktorých výsledkom je uvoľnenie stuhnutého svalstva, zmiernenie a odstránenie blokády chrbtice. Táto metóda je častokrát úspešnejšia ako elektroliečba či klasické masáže. Navyše vďaka tejto metóde sa dokázateľne posilňuje imunitný systém.</p>
+              <p>Bankovanie je vhodné aplikovať aj pri bolestiach hlavy, migrénach, reume, astme, hypertenzii, kožných problémoch, chronickej únave a mnohých ďalších diagnózach. Bankovanie je vhodnou súčasťou anticelulitídového programu. Pri eliminácii „pomarančovej pokožky“ má táto metóda veľmi dobré výsledky. Okrem výrazného uvoľnenia svalov a rozprúdenia toku energií má táto metóda veľký význam aj pri čistení organizmu od usadených splodín látkovej výmeny.</p>
+            </div>
+          </article>
+          <article class="service" id="aromaterapeuticka-masaz">
+            <h4>Aromaterapeutická masáž</h4>
+            <p>Klasická masáž spojená s účinkami éterických olejov. Pôsobí na telo aj myseľ.</p>
+            <p class="meta">60 min · <em>40 €</em></p>
+            <a class="open" href="#aromaterapeuticka-masaz">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Je spojením klasickej masáže s aromaterapiou a je pohladením nielen pre vaše zmysly. Príjemné dotyky i vôňa pôsobia doslova ako balzam na telo i dušu. Dokážu priniesť úľavu a uvoľnenie celému telu. Tak ako sa uvoľní telo, upokojí sa aj naša myseľ.</p>
+              <p>Aromaterapia predstavuje jeden zo spôsobov využitia prírodných síl za účelom liečenia. Je to skutočne holistická terapia, ktorá berie do úvahy stav mysle, tela i ducha osoby, ktorá hľadá pomoc. Esenciálne oleje sú „životné látky“, ktoré vznikajú spolupôsobením rastlín a slnečného svetla. Preto môžeme chápať éterické oleje aj ako poslov energie a vedomia. Esenciálne oleje pôsobia vo všetkých rovinách. Môžu okamžite zmierniť fyzické symptómy a súčasne budú pôsobiť aj na emočnú a mentálnu rovinu.</p>
+            </div>
+          </article>
+          <article class="service" id="ajurvedska-masaz">
+            <h4>Ajurvédska masáž (indická)</h4>
+            <p>Celotelová masáž s teplými bylinnými olejmi. Podporuje krvný obeh, detoxikáciu, uvoľnenie a tonus pokožky aj svalov.</p>
+            <p class="meta">60 min · <em>40 €</em></p>
+            <a class="open" href="#ajurvedska-masaz">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Najväčšou túžbou človeka je žiť zdravý, šťastný a tvorivý život. Z týchto aspektov života je zdravie primárne, pretože bez neho sa človek nemôže cítiť šťastný ani tvorivý.</p>
+              <p>Jedným z kľúčov k pevnému zdraviu je telo, v ktorom správne funguje obeh výživných látok a vylučovanie toxínov. Strava nám poskytuje správnu výživu a masáž podporuje vhodnú cirkuláciu, regeneráciu a relaxáciu. Tým, že masáž podporuje obeh výživných látok a umožňuje organizmu vylučovať toxíny, hrá dôležitú úlohu pri prečisťovaní tela a udržiavaní zdravia.</p>
+              <p>Ľudia v Indii si zvykajú na masáž od narodenia, bábätká sú pravidelne masírované olejom, mamy vedia, že masáž zlepšuje cirkuláciu. Deti do troch rokov sú pravidelne masírované každý deň.</p>
+              <p>Osemdesiat percent indickej populácie žije na vidieku, kde je týždenná masáž typickým rodinným obrazom a robí ju každý. S hektickým zrýchľovaním života vo veľkých mestách je čoraz ťažšie udržiavať túto tradíciu, no napriek tomu i tu, napríklad v Dillí, Bombaji či Kalkate, môžete často vidieť maséra s rohožkou a súborom malých fľaštičiek s olejom, ako praktizuje svoje remeslo v parku alebo na pláži.</p>
+              <p>Ľudia v Indii sa radi nechávajú masírovať, vedia, že masáž okrem svalovej stimulácie ponúka aj zázrak dotykov spolu s vonnými olejmi pripravenými z omladzujúcich bylín. Masáž dokáže zastaviť predčasné starnutie, zredukovať vrásky, zaručiť svalový tonus a vrátiť ohybnosť kĺbom. Masáž dodá hebkosť pleti, posilní nervy a imunitný systém, telu umožní zachovať správny tvar a pružnosť a rovnako ako dobrý priateľ prináša radosť a uvoľnenie. Pravidelnosť je kľúčom k získaniu maximálneho úžitku z masáže.</p>
+            </div>
+          </article>
+          <article class="service" id="reflexna-masaz-chodidiel">
+            <h4>Reflexná masáž chodidiel</h4>
+            <p>Tlak na reflexné zóny chodidiel, ktoré zodpovedajú jednotlivým orgánom a častiam tela. Uvoľňuje, zlepšuje prekrvenie a podporuje samoliečebné schopnosti tela.</p>
+            <p class="meta">60 min · <em>40 €</em></p>
+            <a class="open" href="#reflexna-masaz-chodidiel">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Reflexná masáž chodidiel je jednou z najúčinnejších metód alternatívnej medicíny. Metóda reflexnej masáže chodidiel vychádza z poznatku, že všetky zakončenia ľudského tela vyúsťujú do reflexných plôšok, ktoré zodpovedajú príslušným orgánom alebo oblastiam tela. Reflexné plôšky celého tela sa nachádzajú na šľapajach chodidiel, takže chodidlo predstavuje zmenšený obraz ľudského tela. Tlačením a trením bodov na chodidle je možné veľmi spoľahlivo nájsť problémové oblasti v ľudskom tele, pretože reflexné body na šľapaji chodidla pri stlačení reagujú bolestivo a tak prezrádzajú postihnuté svaly, kĺby alebo vnútorné orgány.</p>
+              <p>Podobne ako akupunktúra, je aj táto metóda založená na zistení, že na tele sú určité dráhy (meridiány), alebo pozdĺžne a priečne kanály, ktorými prúdi energia. Keď má energia v kanáloch prekážku, telo sa vychýli zo svojej rovnováhy a ochorie. Prekážkou môžu byť stuhnuté svaly, svalové napätie, hrčky, zatvrdliny a pod. Keďže určité body na týchto dráhach zodpovedajú jednotlivým orgánom ľudského tela, ich spriechodnenie znamená vyliečenie alebo zmenšenie problémov. Reflexológia však nepracuje s celým telom, ale iba s chodidlom, ktoré je takisto ako ucho, prípadne dlaň, obrazom celého tela.</p>
+              <p>Reflexnú masáž môže robiť terapeut, ale po čase a usilovnom štúdiu, najmä tých bodov, ktoré sú pre nás dôležité, si ju môžeme robiť aj sami. Ďalším prínosom reflexoterapie je relaxácia. Zmiernením napätia sa tiež zlepšuje krvný obeh, obnovuje sa zablokovaná funkcia nervovej sústavy. Táto príjemná masáž je vynikajúcim stimulantom k spusteniu samoliečivého mechanizmu v našom organizme. Mnoho súčasných chorôb pramení zo stresových situácií, reflexná masáž môže byť veľmi prospešná pre širokú škálu ťažkostí.</p>
+            </div>
+          </article>
+          <article class="service" id="maderoterapia">
+            <h4>Maderoterapia</h4>
+            <p>Neinvazívna masážna technika z Kolumbie, pri ktorej sa používajú drevené pomôcky. Formuje postavu, pôsobí proti celulitíde a podporuje lymfatický systém.</p>
+            <p class="meta">50 min · <em>35 €</em></p>
+            <a class="open" href="#maderoterapia">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Masáže sú jednou z najúčinnejších liečebných metód alternatívnej medicíny. Jestvuje mnoho rozličných masážnych techník. Niektoré sú zamerané na elimináciu akútnych zdravotných problémov, iné sa využívajú na zrelaxovanie a harmonizáciu tela a mysle. Poznáme však aj také, ktoré pozitívne pôsobia na takmer každý aspekt nášho zdravia. Do tejto skupiny patrí aj maderoterapia, neinvazívna masážna technika so storočnou tradíciou, pochádzajúca z jednej z najkrajších krajín sveta, Kolumbie. Názov maderoterapia vznikol spojením dvoch španielskych slov, madero (drevo) a terapia (liečiť), v preklade teda znamená „liečba drevom“. Počas masáže sa totiž využívajú špeciálne tvarované predmety a valčeky vyrobené z dreva.</p>
+              <h5>Účinky maderoterapie</h5>
+              <p>Táto masážna technika má v prvom rade estetický efekt. Počas procedúry terapeut pomocou drevených nástrojov vytvára tlak na rôzne časti tela, čo stimuluje lymfatický systém, a tak ho zbavuje nahromadených toxínov. Odbúravanie týchto škodlivých látok stimuluje metabolizmus, čo spúšťa spaľovanie tukov. Práve preto je maderoterapia vhodným riešením pre ľudí, ktorí trpia ukladaním tukových vrstiev na konkrétnych partiách tela, ako je napríklad spodné bruško, stehná či boky. Medzi azda najvyhľadávanejšie benefity tejto techniky patrí redukcia celulitídy, spevňovanie a vyrovnávanie kože či znižovanie hladiny prebytočnej vody v tele. Ak je maderoterapia kombinovaná aj s pravidelným cvičením a zdravým stravovaním, ide o ideálny spôsob, ako dosiahnuť vysnívanú postavu, čo ocenia hlavne dámy.</p>
+              <p>Liečba drevom pozitívne pôsobí aj na psychické zdravie. Relaxačné účinky maderoterapie majú výrazný vplyv na zníženie úrovne stresu a zlepšenie celkovej nálady. Okrem už spomínaných benefitov sa táto technika využíva aj na uvoľnenie bolestí svalov a kĺbov, ale aj ako regenerácia po cvičení.</p>
+              <h5>Ako masáž prebieha</h5>
+              <p>Terapeut najprv začína ručnou masážou na prípravu pokožky. Potom pokožku rozmasíruje drevenými maderoterapeutickými valčekmi. Pre maximalizáciu účinkov tejto masážnej techniky sa odporúča absolvovať najmenej 5 až 10 sedení v dvoch sériách. U žien sa tieto série zvyčajne odporúča absolvovať medzi dvomi za sebou idúcimi menštruačnými cyklami.</p>
+              <h5>Pre koho je maderoterapia určená</h5>
+              <p>Táto masážna technika pôsobí na rôzne fyzické a psychické zdravotné problémy. Čo sa týka pohlavia a veku, žiadne obmedzenia nie sú. Jestvujú však ochorenia, pri ktorých sa maderoterapia neodporúča. Inú liečebnú metódu by mali zvoliť ľudia trpiaci opuchmi a edémami, trombózou, chronickým ochorením obličiek, srdcovým zlyhávaním či ochoreniami kože. Ľudia so zvýšeným krvným tlakom, problémami so zrážanlivosťou krvi a kŕčovými žilami by mali takisto zvážiť výber inej procedúry. Maderoterapia nemôže byť aplikovaná ani tehotným a dojčiacim ženám. Ak si nie ste istí, či vám váš zdravotný stav umožňuje takúto masáž absolvovať, neváhajte sa poradiť.</p>
+            </div>
+          </article>
+          <article class="service" id="kinesio-taping">
+            <h4>Kinesio taping</h4>
+            <p>Aplikácia elastických pások, ktoré podporujú svaly a kĺby a zmierňujú bolesť.</p>
+            <p class="meta"><em>20 €</em></p>
+            <a class="open" href="#kinesio-taping">Zobraziť detail masáže</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Tvár a hlava</h3>
+        <div class="services">
+          <article class="service" id="bukalna-masaz">
+            <h4>Bukálna a liftingová masáž tváre <span class="badge">Novinka</span></h4>
+            <p>Technika francúzskej kozmetičky Joëlle Ciocco. Uvoľňuje mimické a žuvacie svaly, má liftingový účinok a vyhladzuje vrásky, často už po prvom ošetrení.</p>
+            <p class="meta">60 min · <em>50 €</em></p>
+            <a class="open" href="#bukalna-masaz">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Bukálnu masáž vymyslela francúzska kozmetička a biochemička Joëlle Ciocco. Masáž dokáže oddialiť nutnosť absolvovania botoxu tváre alebo iných invazívnejších zákrokov používaných v kozmetike.</p>
+              <p>Cieľom bukálnej masáže je dôkladné uvoľnenie mimických a žuvacích svalov z vnútornej aj vonkajšej strany ústnej dutiny a prinavrátenie normálnej pružnosti a napätia svalov.</p>
+              <p>Mimické svaly používame vedome aj nevedome celý deň. Existuje viac ako 1200 kombinácií, ktoré mimické svaly vykonávajú. Sú teda stále vo zvýšenom tonuse, čo má za následok tvorbu vrások na tvári. Žuvacie svaly zase používame pri pohybe sánkou. Tým vzniká hypertonus žuvacích svalov, ktorý môže mať za následok napr. bolesti hlavy alebo nočné škrípanie zubami.</p>
+              <p>Pri bukálnej masáži tváre sa používajú hygienické rukavice.</p>
+              <p>V kombinácii s lymfaticko-liftingovou masážou tváre a dekoltu dokážeme výrazne eliminovať vrásky na čele, okolo nosa a v okolí pier, ako aj vypnúť ovisnuté lícne vankúšiky, podvihnúť tukové telieska pod lícnymi kosťami, ale aj čiastočne odstrániť tmavé a napuchnuté kruhy pod očami.</p>
+              <p>Efekt bukálnej a liftingovej masáže tváre je často viditeľný už po prvej terapii, avšak je vhodné ju opakovať v pravidelných intervaloch. Táto technika sa zaraďuje k technikám označovaným ako tvárový fitness, spolu s tvárovou jógou, kobido masážou, technikou gua-sha a inými.</p>
+              <h5>Kontraindikácie</h5>
+              <ul><li>poranenie kože</li><li>herpes</li><li>kožné ochorenia</li><li>prechladnutie</li><li>infekčné ochorenia</li><li>poruchy štítnej žľazy</li><li>vysoký krvný tlak</li><li>krvácavé ochorenia ďasien a ústnej dutiny</li><li>akné</li><li>onkologické ochorenia (po 5 rokoch remisie prípadne so súhlasom lekára)</li></ul>
+            </div>
+          </article>
+          <article class="service" id="champi">
+            <h4>Champi, indická masáž hlavy <span class="badge">Novinka</span></h4>
+            <p>Antistresová masáž hlavy, krčnej chrbtice a ramien z ajurvédskej tradície. Zmierňuje bolesti hlavy a krku, vhodná pri sedavom zamestnaní.</p>
+            <p class="meta">60 min · <em>40 €</em></p>
+            <a class="open" href="#champi">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>V Indii sú masáže veľmi rozšírené. Počiatky indickej masáže pochádzajú zo starého ajurvédskeho liečebného systému. Objaviteľom masáže hlavy nazývanej aj Champi je Náréndra Méhta, nevidiaci terapeut, vďaka ktorému sa technika rozšírila aj do Európy.</p>
+              <p>Spočiatku sa tomuto umeniu venovali len ženy, ktoré sa snažili udržať si svoju korunu krásy zdravú a pevnú. Asi každý z nás už zažil u kaderníčky či kaderníka krátku masáž hlavy spojenú s umývaním vlasov a povedzme si, že je to veľmi príjemné.</p>
+              <p>Indická masáž hlavy má však okrem tých estetických aj mnoho ďalších benefitov. Účinne pôsobí proti bolestiam hlavy, ale aj krku. Masáž sa postupne rozšírila a zahŕňa už aj krčnú chrbticu a ramená. To je veľmi vhodné pri dnešnom sedavom spôsobe života, ale aj pre tých, čo dlho stoja. Masáž hlavy prináša nasledovné výhody pre každého bez ohľadu na pohlavie:</p>
+              <ul><li>zmierňuje bolesti hlavy,</li><li>zlepšuje kvalitu a rast vlasov,</li><li>zmierňuje stres,</li><li>pomáha predchádzať nespavosti,</li><li>prospieva celkovému zdraviu.</li></ul>
+              <p>Okrem toho masáž hlavy stimuluje vlasové korienky, pričom sa zlepšuje nielen rast, ale aj kvalita vlasov. V Indii to holiči vedeli už mnoho rokov pred nami a ponúkali služby „champi“ pre každého, teda aj pre pánov.</p>
+              <p>Masáž sa vykonáva v sede na stoličke a zameriava sa na hornú časť chrbta, ramená, hlavu, krk, uši a tvár. Masážou reflexných bodov v týchto oblastiach sa stimuluje celé telo. Pôsobí na uvoľnenie napätia a upokojuje.</p>
+              <p>Masáž chrbtovej časti sa vykonáva s olejom, vlasová časť nasucho, bez oleja. Ak by ste však chceli olejový kúpeľ vlasov, je možné sa dohodnúť na olejovej verzii. Pre dosiahnutie maximálneho relaxačného účinku sa používajú kvalitné prírodné oleje.</p>
+            </div>
+          </article>
+          <article class="service" id="ajurvedska-masaz-tvare">
+            <h4>Ajurvédska masáž tváre</h4>
+            <p>Ošetrenie tváre s teplým ajurvédskym olejom. Podporuje regeneráciu pleti, zjemňuje drobné vrásky a rozjasňuje pokožku.</p>
+            <p class="meta">90 min · <em>62 €</em></p>
+            <a class="open" href="#ajurvedska-masaz-tvare">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Ájurvédske ošetrenie tváre pomáha regenerácii pleti. Masáž prebieha v polohe ležmo. Terapeut aplikuje na tvár teplý ájurvédsky olej, jemne masíruje pokožku a následne vykoná masáž tváre. Masáž tváre stimuluje mimické svaly, odstraňuje z tváre napätie, redukuje jemné vrásky, spomaľuje proces starnutia a rozjasňuje pleť.</p>
+            </div>
+          </article>
+          <article class="service" id="maderoterapia-tvare">
+            <h4>Maderoterapia tváre</h4>
+            <p>Drevené valčeky jemne modelujú kontúry tváre, podporujú odtok lymfy a napínajú pokožku.</p>
+            <p class="meta">30 min · <em>20 €</em></p>
+            <a class="open" href="#maderoterapia-tvare">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Masírovanie tváre malými drevenými valčekmi patrí medzi obľúbené omladzujúce procedúry, ktoré si nevyžadujú chirurgický zákrok. Počas ošetrenia nastáva nielen prekrvenie pokožky, ale aj zvýšenie tvorby kolagénu a elastínu v koži, vďaka čomu tvár pôsobí sviežo a zdravo. Tieto dva proteíny, nachádzajúce sa v spojivovom tkanive, majú za úlohu udržiavať pleť vypnutú a pevnú, no zároveň pružnú a poddajnú. Čím sme starší, tým sa znižuje aj produkcia kolagénu a elastínu, a preto pokožka časom ochabne. Vrásky, vačky pod očami či druhá brada sú časté problémy ľudí v zrelom veku, na ktoré maderoterapia pozitívne pôsobí.</p>
+            </div>
+          </article>
+          <article class="service" id="lymfomasaz-tvare">
+            <h4>Kozmetická lymfomasáž tváre</h4>
+            <p>Masáž len končekmi prstov, bez oleja a kozmetiky. Uľavuje pri bolestiach hlavy, únave očí a stuhnutej šiji, odstraňuje opuchy.</p>
+            <p class="meta"><span class="ph">cena podľa dohody</span></p>
+            <a class="open" href="#lymfomasaz-tvare">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Uvoľňuje bolesti hlavy, pomáha pri migrenóznych stavoch, zmierňuje očné napätie, stuhnutosť krku a ramien. Pôsobí relaxačne a protistresovo. Je to najúčinnejšia kozmetická masáž na odstránenie vačkov, jaziev, opuchov a vrások. Rýchle odplavenie únavových a odpadových látok najmä z kože a podkožia, s účinkom jej regenerácie, sa robí bez kozmetických prípravkov, krémov či oleja, teda iba dotykom prstov terapeuta na vašej tvári.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="group">
+        <h3>Lymfa a postava</h3>
+        <div class="services">
+          <article class="service" id="lymfomasaz">
+            <h4>Manuálna lymfomasáž celotelová</h4>
+            <p>Jemná technika na podporu lymfatického systému. Pomáha pri únave a opuchoch nôh, zadržiavaní vody a celulitíde.</p>
+            <p class="meta">60 min · <em>40 €</em></p>
+            <a class="open" href="#lymfomasaz">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Lymfatický systém je neoddeliteľnou súčasťou imunitného systému človeka. Absorbuje prebytočné tekutiny a zabezpečuje ich návrat do krvného riečiska, odstraňuje jedovaté látky vznikajúce v priebehu metabolických procesov v organizme alebo toxické látky, ktoré do organizmu vstupujú z vonkajšieho prostredia. Ak lymfatický systém nefunguje správne, dochádza v podkoží k hromadeniu tuku, vody a odpadových látok. Prejavuje sa to ako nenápadná únava nôh, neskôr i celého tela, opuchmi členkov, lýtok, stehien.</p>
+              <p>Lymfomasáž je nielen populárnou kozmetickou metódou, ktorá umožňuje odstrániť celulitídu, ale i uznávanou liečebnou metódou. Ide o príjemnú masáž s výrazne upokojujúcim účinkom. Manuálna lymfodrenáž je masážna technika, pri ktorej sa jemnými, pomalými a presne definovanými ťahmi, hmatmi a tlakom pôsobí na povrch tela, čím sa aktivuje pohyb lymfy v lymfatických cievach, ktoré odvádzajú lymfu do zberných lymfatických uzlín.</p>
+              <p>Lymfa je telová tekutina, ktorá prúdi v lymfatických cievach a kapilárach. Keďže sú lymfatické cievy oveľa užšie ako cievy krvné, je pohyb lymfy často spomalený. Lymfatický obeh odvádza z tkanív nahromadenú vodu, produkty metabolizmu, cudzorodé a škodlivé látky a vracia ich do krvi, čím dochádza k zmenšeniu opuchov a telesného objemu, ako aj k celkovému prečisteniu organizmu. Lymfatické uzliny filtrujú toxíny a cudzorodé látky, uvoľňujú biele krvinky do krvného obehu, a tým aktivujú imunitný systém.</p>
+              <h5>Indikácie lymfomasáže</h5>
+              <ul><li>efektívne bojuje proti celulitíde (hyperlipodystrofia)</li><li>najrýchlejšia cesta k odstráneniu únavy (aj pre športovcov)</li><li>je vhodná aj pre tých, ktorí majú kŕčové žily</li><li>vyhladenie a omladenie pokožky a jaziev</li><li>odstraňuje opuchy, vačky pod očami, vrásky (lymfomasáž tváre)</li><li>prevencia proti rakovine (hlavne kože a prsníkov)</li><li>migréna</li><li>napomáha odstraňovať následky rôznych chorôb a operácií (opuchy, jazvy)</li><li>lymfedémy a edémy</li><li>chronická dna</li><li>bércové vredy</li><li>pre diabetikov</li><li>detoxikácia</li><li>po onkologických chorobách a ožarovaní</li><li>akné</li></ul>
+              <h5>Kontraindikácie lymfomasáže</h5>
+              <ul><li>horúčkovité a vírusové ochorenia (chrípka, horúčka…)</li><li>ťažké srdcovo-cievne ochorenia</li><li>opuchy spôsobené ochorením srdca, pečene, obličiek</li><li>akútne žilové ochorenie</li><li>neliečené nádorové a zhubné ochorenie</li><li>glaukóm</li></ul>
+            </div>
+          </article>
+          <article class="service" id="pristrojova-lymfomasaz">
+            <h4>Prístrojová lymfomasáž</h4>
+            <p>Tlaková terapia, ktorá aktivuje spätný obeh krvi a lymfy a pomáha telu zbaviť sa nadbytočných tekutín.</p>
+            <p class="meta">20 – 120 min · od <em>15 €</em></p>
+            <a class="open" href="#pristrojova-lymfomasaz">Zobraziť detail masáže</a>
+            <div class="full" hidden>
+              <p>Tlaková terapia predstavuje metódu široko používanú v oblasti angiológie (náuka o cievnom systéme), kozmetickom lekárstve, vo fyzioterapii a kozmetike. Jej aplikácia spôsobuje aktiváciu spätného obehu (cievneho a lymfatického), stimuluje spätné vstrebávanie medzitkanivových tekutín a ich drenáž smerom k organickým filtrom.</p>
+              <p>Je určená na ošetrenie cievnych a lymfatických opuchov rôzneho pôvodu, celulitídy, porúch výživy z dôvodu obehových porúch a zároveň ako prevencia vzniku obehových porúch a na udržiavanie správneho spätného obehu.</p>
+              <p>Ošetrenie robíme tak, že zasunieme končatinu do špeciálnych nohavíc, rukávov či do pásov. Tieto časti sú spevnené zdvojenou stenou rozdelenou do jednotlivých vzduchových komôr. Za pomoci kompresora a správne nadávkovaného tlaku nafúkneme vzduch do týchto komôr, takže dôjde ku kontrolovanému stlačeniu ošetrovanej časti tela. Na nohaviciach aj rukávoch jednotlivé komory na seba nadväzujú, takže je zaručené rovnomerné pôsobenie tlaku po celom ošetrovanom povrchu.</p>
+              <p>Normálna dĺžka sedenia tlakovej terapie za kozmetickým, preventívnym alebo udržiavacím účelom je 20 až 40 minút a počet sedení je vždy 2 až 3-krát týždenne, pokiaľ priebeh ošetrenia nevyžaduje inak.</p>
+              <h5>Indikácie tlakovej terapie</h5>
+              <ul><li>stimulácia spätného cievneho a lymfatického obehu</li><li>lymfatické a cievne opuchy</li><li>pooperačné opuchy (napr. po mastektómii)</li><li>zadržiavanie vody, hlavne pri „unavených nohách“</li><li>poúrazové opuchy</li><li>celulitída</li><li>obezita</li><li>zlepšuje výživu a obnovu pružnosti pokožky</li><li>ošetrenie po pôrode</li><li>prevencia trombózy u ležiacich ľudí</li><li>neurologické ochorenia (hemiplegici, paraplegici…)</li><li>nepriamo stimuluje celkovú cirkuláciu v organizme, napomáha relaxácii a všeobecnému pohodliu</li><li>po chirurgickom kozmetickom zákroku, napr. po liposukcii</li><li>všeobecná detoxikácia organizmu</li><li>prevencia obehových porúch a udržiavanie správneho spätného obehu</li></ul>
+              <h5>Kontraindikácie</h5>
+              <ul><li>nedávna tromboflebitída a flebotrombóza</li><li>kožná infekcia, gangréna</li><li>lymfangitída</li><li>zápalová artritída</li><li>silné kŕčové žily</li><li>srdcové obehové dekompenzácie</li><li>vážne poruchy krvného tlaku, vysoký tlak, kardiostimulátor</li><li>infarkt myokardu</li><li>neoplázie, novotvary</li><li>závažná nedostatočná činnosť srdca, dýchania a obličiek</li><li>kovové implantáty a umelé kĺby</li><li>onkologické ochorenia</li></ul>
+            </div>
+          </article>
+          <article class="service" id="kavitacia">
+            <h4>Kavitácia + lymfoošetrenie Dermo V4</h4>
+            <p>Prístrojové ošetrenie na formovanie postavy, spojené s lymfodrenážou.</p>
+            <p class="meta">40 / 60 min · od <em>40 €</em></p>
+            <a class="open" href="#kavitacia">Zobraziť detail masáže</a>
+          </article>
+          <article class="service" id="anticelulitidove-osetrenie">
+            <h4>Anticelulitídové ošetrenie Dermo V4</h4>
+            <p>Prístrojové ošetrenie zamerané na celulitídu a pevnosť pokožky.</p>
+            <p class="meta">20 – 60 min · od <em>10 €</em></p>
+            <a class="open" href="#anticelulitidove-osetrenie">Zobraziť detail masáže</a>
+          </article>
+        </div>
+      </div>
+
+      <div class="photo-strip">
+        <img src="img/maderoterapia-naradie.jpg" alt="Drevené pomôcky na maderoterapiu" width="1600" height="612">
+        <img src="img/lavove-kamene.jpg" alt="Masáž lávovými kameňmi" width="1600" height="900">
+      </div>
+    </div>
+  </section>
+
+  <section id="cennik">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Ceny platné od 1. 1. 2026</p>
+        <h2>Cenník</h2>
+      </div>
+      <div class="table-scroll">
+        <table class="prices">
+          <thead>
+            <tr><th>Masáž</th><th>Trvanie</th><th class="price">Cena</th></tr>
+          </thead>
+          <tbody>
+            <tr class="cat"><th colspan="3">Masáže tela</th></tr>
+            <tr><td>Klasická masáž čiastočná</td><td class="time">45 min</td><td class="price">30 €</td></tr>
+            <tr><td rowspan="4">Klasická masáž celotelová</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr class="cont"><td class="time">75 min</td><td class="price">45 €</td></tr>
+            <tr class="cont"><td class="time">90 min</td><td class="price">60 €</td></tr>
+            <tr class="cont"><td class="time">120 min</td><td class="price">79 €</td></tr>
+            <tr><td>Reflexná masáž chodidiel</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td rowspan="2">Banková masáž</td><td class="time">45 min</td><td class="price">30 €</td></tr>
+            <tr class="cont"><td class="time">60 min</td><td class="price">36 €</td></tr>
+            <tr><td>Masáž lávovými kameňmi</td><td class="time">60 min</td><td class="price">42 €</td></tr>
+            <tr><td>Aromaterapeutická masáž</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td>Ajurvédska masáž (indická)</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td>Maderoterapia</td><td class="time">50 min</td><td class="price">35 €</td></tr>
+            <tr><td>Kinesio taping</td><td class="time">–</td><td class="price">20 €</td></tr>
+            <tr class="cat"><th colspan="3">Tvár a hlava</th></tr>
+            <tr><td>Bukálna a liftingová masáž tváre</td><td class="time">60 min</td><td class="price">50 €</td></tr>
+            <tr><td>Champi, indická masáž hlavy</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td>Ajurvédska masáž tváre</td><td class="time">90 min</td><td class="price">62 €</td></tr>
+            <tr><td>Maderoterapia tváre</td><td class="time">30 min</td><td class="price">20 €</td></tr>
+            <tr class="cat"><th colspan="3">Lymfa a postava</th></tr>
+            <tr><td>Lymfomasáž ručná celotelová</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td rowspan="4">Prístrojová lymfomasáž</td><td class="time">20 min</td><td class="price"><span class="ph">15 €</span></td></tr>
+            <tr class="cont"><td class="time">30 min</td><td class="price"><span class="ph">15 €</span></td></tr>
+            <tr class="cont"><td class="time">60 min</td><td class="price">25 €</td></tr>
+            <tr class="cont"><td class="time">120 min</td><td class="price">50 €</td></tr>
+            <tr><td rowspan="2">Kavitácia + lymfoošetrenie Dermo V4</td><td class="time">40 min</td><td class="price">40 €</td></tr>
+            <tr class="cont"><td class="time">60 min</td><td class="price">45 €</td></tr>
+            <tr><td rowspan="3">Anticelulitídové ošetrenie Dermo V4</td><td class="time">20 min</td><td class="price">10 €</td></tr>
+            <tr class="cont"><td class="time">40 min</td><td class="price">25 €</td></tr>
+            <tr class="cont"><td class="time">60 min</td><td class="price">35 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="price-notes">
+        <p>Nie som platca DPH.</p>
+        <p>V predaji aj darčekové poukážky.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="informacie">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Dobré vedieť</p>
+        <h2>Informácie pre klientov</h2>
+      </div>
+      <div class="duo">
+        <div class="panel">
+          <h3>Idete na masáž prvýkrát?</h3>
+          <ul>
+            <li>Odložte predmety, ktoré by pri masáži prekážali: hodinky, retiazky, prstene.</li>
+            <li>Tesne pred masážou sa môžete osprchovať. Telo sa prekrví a oleje sa lepšie vstrebú.</li>
+            <li>Polhodinu pred masážou nejedzte ťažké jedlá.</li>
+            <li>Keď sa na masáž necítite, radšej ju odvolajte.</li>
+            <li>Po masáži pite veľa tekutín a aspoň polhodinku si v pokoji oddýchnite.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Kontraindikácie</h3>
+          <p>Masáž sa neodporúča pri horúčke a akútnom zápale, vážnom ochorení, tesne po jedle, pri poruchách zrážanlivosti krvi či pod vplyvom alkoholu. Lokálne sa nemasírujú poranené, zapálené alebo plesňou postihnuté miesta, zlomeniny, popáleniny a kŕčové žily.</p>
+          <p>Pri tehotenstve, onkologickom ochorení alebo inom zdravotnom probléme nám to prosím povedzte pri objednaní.</p>
+        </div>
+        <div class="panel">
+          <h3>Darčekové poukážky</h3>
+          <p>Darujte blízkym chvíľu oddychu. Poukážku na masáž si môžete kúpiť priamo v salóne.</p>
+        </div>
+        <div class="panel">
+          <h3>Pre zamestnávateľov</h3>
+          <p>Masáže pre zamestnancov môžete hradiť zo sociálneho fondu podľa zákona č. 152/1994 Z. z. Ozvite sa nám a dohodneme podmienky.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Objednávky</p>
+        <h2>Kontakt</h2>
+        <p>Na masáž sa objednávajte telefonicky. Ak práve nedvíhame, pravdepodobne masírujeme a ozveme sa vám späť.</p>
+      </div>
+      <div class="contact">
+        <dl>
+          <div><dt>Telefón</dt><dd><a href="tel:+421917778843">0917 778 843</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:masaznysalon.angelika@gmail.com">masaznysalon.angelika@gmail.com</a></dd></div>
+          <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/masazny.salon.angelika" rel="noopener">facebook.com/masazny.salon.angelika</a></dd></div>
+        </dl>
+        <dl>
+          <div><dt>Adresa</dt><dd>Masážny salón ANGELIKA<br>Hlavná 6 (vo dvore za SEHATEXOM)<br>927 01 Šaľa<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Hlavn%C3%A1+6%2C+927+01+%C5%A0a%C4%BEa" rel="noopener">Zobraziť na mape</a></dd></div>
+          <div><dt>Otváracie hodiny</dt><dd class="ph">na objednávku</dd></div>
+          <div class="small">Angelika Mináriková · IČO 35368241 · DIČ 1039842441</div>
+        </dl>
+        <figure class="salon-photo">
+          <img src="img/salon-interier.jpg" alt="Masážna miestnosť salónu Angelika" width="1024" height="768" loading="lazy">
+          <figcaption>Náš salón nájdete vo dvore za SEHATEXOM.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-win" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
+    <button class="modal-close" type="button" data-close aria-label="Zavrieť">×</button>
+    <div class="m-hero" id="m-hero"></div>
+    <div class="m-body">
+      <p class="eyebrow" id="m-group"></p>
+      <h2 id="m-title"></h2>
+      <p class="m-lead" id="m-lead"></p>
+      <div class="m-grid">
+        <dl class="m-facts" id="m-facts"></dl>
+        <aside class="m-side">
+          <h3>Cena</h3>
+          <table class="m-prices"><tbody id="m-prices"></tbody></table>
+          <a class="btn primary" href="tel:+421917778843">Objednať sa: 0917 778 843</a>
+          <p class="m-note">Ak si nie ste istí, či je masáž pre vás vhodná, poradíme vám pri objednaní.</p>
+        </aside>
+      </div>
+      <div class="m-gallery" id="m-gallery"></div>
+      <div class="m-full" id="m-full"></div>
+      <p class="m-back"><a href="#masaze" data-close>← Späť na zoznam masáží</a></p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var DATA = {"klasicka-masaz": {"img": ["klasicka.jpg"], "facts": [["Vhodné pri", "bolestiach chrbta a šije, stuhnutých svaloch, sedavom zamestnaní, únave a strese"], ["Účinky", "uvoľní svalové napätie, zlepší prekrvenie, odstráni únavu a pôsobí proti stresu"], ["Priebeh", "v ľahu na masážnom lôžku, s masážnym olejom. Čiastočná masáž je zameraná na chrbát a šiju, celotelová aj na končatiny"], ["Odporúčanie", "preventívne raz za 2 až 4 týždne, pri problémoch častejšie"]], "prices": [["čiastočná", "45 min", "30 €"], ["celotelová", "60 min", "40 €"], ["celotelová", "75 min", "45 €"], ["celotelová", "90 min", "60 €"], ["celotelová", "120 min", "79 €"]]}, "lavove-kamene": {"img": ["lavove-kamene.jpg"], "facts": [["Vhodné pri", "stuhnutých svaloch, únave, strese a v chladných mesiacoch"], ["Účinky", "teplo prehreje svaly do hĺbky, uvoľní telo aj myseľ a podporí krvný obeh a lymfatický systém"], ["Priebeh", "nahriate lávové kamene sa prikladajú na telo a masíruje sa nimi spolu s rukami"], ["Po masáži", "doplňte tekutiny, najlepšie čistú vodu alebo bylinkový čaj"]], "prices": [["", "60 min", "42 €"]]}, "bankova-masaz": {"img": ["bankova.jpg"], "facts": [["Vhodné pri", "stuhnutom chrbte, blokádach chrbtice, bolestiach hlavy, chronickej únave a celulitíde"], ["Účinky", "uvoľní hlboké vrstvy svalov, zlepší prekrvenie a podporí čistenie organizmu"], ["Priebeh", "mierne nahriate sklenené banky sa podtlakom prisajú na pokožku a pôsobia na vybrané miesta"], ["Dobré vedieť", "po bankovaní môžu na koži niekoľko dní ostať stopy podobné modrinám"]], "prices": [["", "45 min", "30 €"], ["", "60 min", "36 €"]]}, "aromaterapeuticka-masaz": {"img": ["aromaterapia.jpg"], "facts": [["Vhodné pri", "strese, napätí, únave a nespavosti"], ["Účinky", "dotyky a vôňa éterických olejov uvoľnia telo a upokoja myseľ"], ["Priebeh", "klasická masáž s esenciálnymi olejmi, ktoré vyberieme podľa vašej nálady a potreby"]], "prices": [["", "60 min", "40 €"]]}, "ajurvedska-masaz": {"img": ["ajurvedska.jpg"], "facts": [["Vhodné pri", "únave, strese, suchej pokožke a ako pravidelná starostlivosť o telo"], ["Účinky", "podporuje krvný obeh a vylučovanie toxínov, dodá pleti hebkosť a svalom tonus"], ["Priebeh", "celotelová masáž s teplými bylinnými olejmi"]], "prices": [["", "60 min", "40 €"]]}, "reflexna-masaz-chodidiel": {"img": ["reflexna.jpg"], "facts": [["Vhodné pri", "strese, napätí a ako podpora celkovej rovnováhy organizmu"], ["Účinky", "uvoľňuje, zlepšuje krvný obeh a podporuje samoliečebné schopnosti tela"], ["Priebeh", "tlakom a trením sa masírujú reflexné body na chodidle, ktoré zodpovedajú jednotlivým orgánom"]], "prices": [["", "60 min", "40 €"]]}, "maderoterapia": {"img": ["maderoterapia-valcek.jpg", "maderoterapia-drevo.jpg", "maderoterapia-naradie.jpg"], "facts": [["Vhodné pri", "celulitíde, ukladaní tuku na bruchu, stehnách a bokoch, zadržiavaní vody"], ["Účinky", "stimuluje lymfatický systém, spevňuje a vyrovnáva pokožku, formuje postavu"], ["Priebeh", "najprv ručná masáž na prípravu pokožky, potom masáž drevenými valčekmi a pomôckami"], ["Odporúčanie", "5 až 10 sedení v dvoch sériách"]], "prices": [["", "50 min", "35 €"]]}, "kinesio-taping": {"img": [], "facts": [["Vhodné pri", "preťažených svaloch a kĺboch, po úrazoch a pri športe"], ["Účinky", "elastické pásky podporujú svaly a kĺby a zmierňujú bolesť bez obmedzenia pohybu"], ["Priebeh", "páska sa nalepí na kožu v smere svalu a nosí sa niekoľko dní"]], "prices": [["", "", "20 €"]]}, "bukalna-masaz": {"img": ["lymfomasaz-tvare.jpg"], "facts": [["Vhodné pri", "vráskach, ochabnutej pleti, opuchoch pod očami, napätí v čeľusti a škrípaní zubami"], ["Účinky", "uvoľní mimické a žuvacie svaly, vypne pleť, liftingový efekt často už po prvej terapii"], ["Priebeh", "masáž z vonkajšej aj vnútornej strany ústnej dutiny v hygienických rukaviciach, v kombinácii s lymfaticko-liftingovou masážou tváre a dekoltu"], ["Odporúčanie", "opakovať v pravidelných intervaloch"]], "prices": [["", "60 min", "50 €"]]}, "champi": {"img": ["relax.jpg"], "facts": [["Vhodné pri", "bolestiach hlavy a krku, strese, nespavosti, sedavom zamestnaní"], ["Účinky", "uvoľní napätie, upokojí, stimuluje vlasové korienky a zlepšuje kvalitu vlasov"], ["Priebeh", "v sede na stoličke; chrbát s olejom, vlasová časť nasucho. Na želanie aj olejový kúpeľ vlasov"]], "prices": [["", "60 min", "40 €"]]}, "ajurvedska-masaz-tvare": {"img": ["ajurvedska-tvar.jpg"], "facts": [["Vhodné pri", "unavenej pleti, jemných vráskach a napätí v tvári"], ["Účinky", "regeneruje a rozjasňuje pleť, uvoľní mimické svaly, spomaľuje starnutie pokožky"], ["Priebeh", "v ľahu, s teplým ájurvédskym olejom"]], "prices": [["", "90 min", "62 €"]]}, "maderoterapia-tvare": {"img": ["maderoterapia-tvar.jpg"], "facts": [["Vhodné pri", "vráskach, vačkoch pod očami, druhej brade a ochabnutej pleti"], ["Účinky", "prekrví pokožku a podporí tvorbu kolagénu a elastínu, tvár pôsobí sviežo"], ["Priebeh", "masáž tváre malými drevenými valčekmi"]], "prices": [["", "30 min", "20 €"]]}, "lymfomasaz-tvare": {"img": ["lymfomasaz-tvare.jpg"], "facts": [["Vhodné pri", "opuchoch, vačkoch, jazvách a vráskach, bolestiach hlavy a migréne"], ["Účinky", "odplaví odpadové látky z kože a podkožia, pôsobí relaxačne a protistresovo"], ["Priebeh", "bez kozmetiky, krémov a oleja, iba dotykom prstov terapeuta"]], "prices": []}, "lymfomasaz": {"img": ["lymfomasaz.jpg"], "facts": [["Vhodné pri", "celulitíde, opuchoch, ťažkých nohách, únave a po operáciách"], ["Účinky", "aktivuje pohyb lymfy, zmenšuje opuchy, prečisťuje organizmus a posilňuje imunitu"], ["Priebeh", "jemné, pomalé a presne definované ťahy a tlaky v smere toku lymfy"]], "prices": [["", "60 min", "40 €"]]}, "pristrojova-lymfomasaz": {"img": [], "facts": [["Vhodné pri", "unavených nohách, opuchoch, zadržiavaní vody, celulitíde"], ["Účinky", "aktivuje spätný obeh krvi a lymfy a pomáha telu zbaviť sa nadbytočných tekutín"], ["Priebeh", "končatiny sa vložia do špeciálnych nohavíc či rukávov so vzduchovými komorami, ktoré sa postupne nafukujú"], ["Odporúčanie", "20 až 40 minút, 2 až 3-krát týždenne"]], "prices": [["", "20 min", "15 €"], ["", "30 min", "15 €"], ["", "60 min", "25 €"], ["", "120 min", "50 €"]]}, "kavitacia": {"img": [], "facts": [["Vhodné pri", "formovaní postavy a lokálnych tukových zásobách"], ["Priebeh", "prístrojové ošetrenie spojené s lymfodrenážou"]], "prices": [["", "40 min", "40 €"], ["", "60 min", "45 €"]]}, "anticelulitidove-osetrenie": {"img": [], "facts": [["Vhodné pri", "celulitíde a ochabnutej pokožke"], ["Priebeh", "prístrojové ošetrenie zamerané na pevnosť pokožky"]], "prices": [["", "20 min", "10 €"], ["", "40 min", "25 €"], ["", "60 min", "35 €"]]}};
+  var modal = document.getElementById('modal');
+  var win = modal.querySelector('.modal-win');
+  var lastFocus = null;
+  function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function open(slug, fromClick) {
+    var card = document.getElementById(slug), d = DATA[slug];
+    if (!card || !d) return false;
+    var title = card.querySelector('h4').cloneNode(true);
+    var group = card.closest('.group').querySelector('h3').textContent;
+    document.getElementById('m-title').innerHTML = title.innerHTML;
+    document.getElementById('m-group').textContent = group;
+    document.getElementById('m-lead').textContent = card.querySelector('h4 + p').textContent;
+    var hero = document.getElementById('m-hero');
+    hero.innerHTML = d.img.length ? '<img src="img/' + d.img[0] + '" alt="">' : '<div class="m-hero-ph">' + esc(title.textContent.trim()[0]) + '</div>';
+    document.getElementById('m-facts').innerHTML = d.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
+    document.getElementById('m-prices').innerHTML = d.prices.length ? d.prices.map(function (p) { return '<tr><td>' + esc([p[0], p[1]].filter(Boolean).join(', ') || 'ošetrenie') + '</td><td class="price">' + esc(p[2]) + '</td></tr>'; }).join('') : '<tr><td colspan="2">cenu vám povieme pri objednaní</td></tr>';
+    document.getElementById('m-gallery').innerHTML = d.img.slice(1).map(function (i) { return '<img src="img/' + i + '" alt="" loading="lazy">'; }).join('');
+    var full = card.querySelector('.full');
+    document.getElementById('m-full').innerHTML = full ? '<h3>O masáži</h3>' + full.innerHTML : '';
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    win.scrollTop = 0;
+    win.focus();
+    return true;
+  }
+  function close() {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    if (location.hash) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function route() { var h = location.hash.slice(1); if (DATA[h]) open(h); else close(); }
+  modal.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) { e.preventDefault(); close(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.querySelectorAll('.service').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a:not(.open)')) return;
+      e.preventDefault();
+      if (location.hash.slice(1) === card.id) open(card.id); else location.hash = card.id;
+    });
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p>© 2026 Masážny salón Angelika, Šaľa · <a href="#cookies">Cookies a ochrana súkromia</a></p>
+      <p>Tento projekt sa realizuje vďaka podpore z Európskeho sociálneho fondu v rámci Operačného programu Zamestnanosť a sociálna inklúzia.</p>
+    </div>
+    <img class="esf" src="img/esf-logo.jpg" alt="Európsky sociálny fond, Zamestnanosť a sociálna inklúzia" width="785" height="284">
+  </div>
+  <div class="wrap">
+    <section id="cookies" class="privacy">
+      <h2>Cookies a ochrana súkromia</h2>
+      <p>Táto stránka nepoužíva žiadne cookies na sledovanie návštevnosti ani na reklamu a nezbiera o vás žiadne osobné údaje. Do vášho prehliadača si ukladáme iba informáciu, že ste túto správu zatvorili, aby sa vám nezobrazovala znova. Písma stránky sa načítavajú zo služby Google Fonts.</p>
+      <p>Ak nás kontaktujete telefonicky alebo e-mailom, vaše údaje použijeme len na vybavenie objednávky. S otázkami sa obráťte na <a href="mailto:masaznysalon.angelika@gmail.com">masaznysalon.angelika@gmail.com</a>.</p>
+    </section>
+  </div>
+</footer>
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="Informácia o cookies" hidden>
+  <p>Táto stránka nepoužíva sledovacie cookies. <a href="#cookies">Viac informácií</a></p>
+  <button type="button" class="btn primary" id="cookie-ok">Rozumiem</button>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('cookie-bar');
+  var seen = false;
+  try { seen = localStorage.getItem('cookie-ok') === '1'; } catch (e) {}
+  if (!seen) bar.hidden = false;
+  document.getElementById('cookie-ok').addEventListener('click', function () {
+    bar.hidden = true;
+    try { localStorage.setItem('cookie-ok', '1'); } catch (e) {}
+  });
+})();
+</script>
+</div>
+</body>
+</html>
