@@ -482,7 +482,8 @@ html.modal-open { overflow: hidden; }
 .modal-close { position: sticky; top: 10px; float: right; margin: 10px 10px -54px 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--sun); color: #3A1F2B; font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .modal-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .m-hero img, .m-hero-ph { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; height: auto; }
-.m-hero-ph { display: grid; place-items: center; background: linear-gradient(125deg, var(--band), var(--band2)); color: var(--band-fg); font-family: var(--font-display); font-size: 4rem; }
+.m-hero-ph { display: grid; place-items: center; background: linear-gradient(125deg, var(--band), var(--band2)); color: var(--band-fg); font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 3.2rem); line-height: 1.15; text-align: center; padding: 1rem 8%; }
+.m-hero-ph span { max-width: 18ch; text-wrap: balance; }
 .m-body { padding: 1.6rem clamp(16px, 4vw, 2.4rem) 2rem; display: grid; gap: 1rem; }
 .m-body h2 { font-size: var(--step-3); color: var(--accent); }
 .m-body h2 .badge { font-size: .7rem; }
@@ -1079,7 +1080,7 @@ html.modal-open { overflow: hidden; }
     document.getElementById('m-group').textContent = group;
     document.getElementById('m-lead').textContent = card.querySelector('h4 + p').textContent;
     var hero = document.getElementById('m-hero');
-    hero.innerHTML = d.img.length ? '<img src="img/' + d.img[0] + '" alt="' + esc(title.textContent.trim()) + ', masážny salón Angelika Šaľa">' : '<div class="m-hero-ph">' + esc(title.textContent.trim()[0]) + '</div>';
+    hero.innerHTML = d.img.length ? '<img src="img/' + d.img[0] + '" alt="' + esc(title.textContent.trim()) + ', masážny salón Angelika Šaľa">' : '<div class="m-hero-ph"><span>' + esc(title.textContent.replace(/Novinka/g, '').trim()) + '</span></div>';
     document.getElementById('m-facts').innerHTML = d.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
     document.getElementById('m-prices').innerHTML = d.prices.length ? d.prices.map(function (p) { return '<tr><td>' + esc([p[0], p[1]].filter(Boolean).join(', ') || 'ošetrenie') + '</td><td class="price">' + esc(p[2]) + '</td></tr>'; }).join('') : '<tr><td colspan="2">cena podľa dohody</td></tr>';
     document.getElementById('m-gallery').innerHTML = d.img.slice(1).map(function (i) { return '<img src="img/' + i + '" alt="' + esc(title.textContent.trim()) + '" loading="lazy">'; }).join('');
