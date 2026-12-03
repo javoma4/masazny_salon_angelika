@@ -63,7 +63,7 @@
    "name": "okres Šaľa"
   }
  ],
- "priceRange": "10 € – 79 €",
+ "priceRange": "10 € – 100 €",
  "currenciesAccepted": "EUR",
  "paymentAccepted": "Hotovosť",
  "sameAs": [
@@ -93,8 +93,11 @@
      "name": "Masáž lávovými kameňmi",
      "url": "https://masaznysalonangelika.sk/#lavove-kamene"
     },
-    "price": 42,
-    "priceCurrency": "EUR"
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 42,
+     "priceCurrency": "EUR"
+    }
    },
    {
     "@type": "Offer",
@@ -116,8 +119,11 @@
      "name": "Aromaterapeutická masáž",
      "url": "https://masaznysalonangelika.sk/#aromaterapeuticka-masaz"
     },
-    "price": 40,
-    "priceCurrency": "EUR"
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 40,
+     "priceCurrency": "EUR"
+    }
    },
    {
     "@type": "Offer",
@@ -126,8 +132,11 @@
      "name": "Ajurvédska masáž (indická)",
      "url": "https://masaznysalonangelika.sk/#ajurvedska-masaz"
     },
-    "price": 40,
-    "priceCurrency": "EUR"
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 40,
+     "priceCurrency": "EUR"
+    }
    },
    {
     "@type": "Offer",
@@ -156,8 +165,11 @@
      "name": "Kinesio taping",
      "url": "https://masaznysalonangelika.sk/#kinesio-taping"
     },
-    "price": 20,
-    "priceCurrency": "EUR"
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 15,
+     "priceCurrency": "EUR"
+    }
    },
    {
     "@type": "Offer",
@@ -166,7 +178,7 @@
      "name": "Bukálna a liftingová masáž tváre",
      "url": "https://masaznysalonangelika.sk/#bukalna-masaz"
     },
-    "price": 50,
+    "price": 40,
     "priceCurrency": "EUR"
    },
    {
@@ -186,7 +198,7 @@
      "name": "Ajurvédska masáž tváre",
      "url": "https://masaznysalonangelika.sk/#ajurvedska-masaz-tvare"
     },
-    "price": 62,
+    "price": 15,
     "priceCurrency": "EUR"
    },
    {
@@ -205,17 +217,22 @@
      "@type": "Service",
      "name": "Kozmetická lymfomasáž tváre",
      "url": "https://masaznysalonangelika.sk/#lymfomasaz-tvare"
-    }
+    },
+    "price": 30,
+    "priceCurrency": "EUR"
    },
    {
     "@type": "Offer",
     "itemOffered": {
      "@type": "Service",
-     "name": "Lymfomasáž ručná celotelová",
+     "name": "Lymfomasáž ručná",
      "url": "https://masaznysalonangelika.sk/#lymfomasaz"
     },
-    "price": 40,
-    "priceCurrency": "EUR"
+    "priceSpecification": {
+     "@type": "PriceSpecification",
+     "minPrice": 40,
+     "priceCurrency": "EUR"
+    }
    },
    {
     "@type": "Offer",
@@ -255,6 +272,16 @@
      "minPrice": 10,
      "priceCurrency": "EUR"
     }
+   },
+   {
+    "@type": "Offer",
+    "itemOffered": {
+     "@type": "Service",
+     "name": "Lymfomasáž tváre prístrojom Dermo V4",
+     "url": "https://masaznysalonangelika.sk/#lymfomasaz-tvare-dermo"
+    },
+    "price": 20,
+    "priceCurrency": "EUR"
    }
   ]
  }
@@ -396,6 +423,8 @@ table.prices { width: 100%; border-collapse: collapse; font-variant-numeric: tab
 .prices td.price { text-align: right; white-space: nowrap; font-weight: 700; color: var(--accent); }
 .prices th.price { text-align: right; }
 .prices tr.cont td { border-top: 0; }
+.prices .var { display: block; font-size: .85rem; color: var(--muted); }
+.prices tr.cont td:first-child .var { margin-top: 0; }
 .prices tbody tr:last-child td { border-bottom: 0; }
 .price-notes { margin-top: 1rem; color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; }
 
@@ -566,7 +595,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="lavove-kamene">
             <h4>Masáž lávovými kameňmi</h4>
             <p>Teplo sálajúce z vulkanických kameňov preniká hlboko do stuhnutých svalov. Spojenie tepla a masáže navodí hlboké uvoľnenie.</p>
-            <p class="meta">60 min · <em>42 €</em></p>
+            <p class="meta">60 / 90 min · od <em>42 €</em></p>
             <a class="open" href="#lavove-kamene">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Máloktorá masáž dokáže navodiť tak príjemné pocity ako masáž horúcimi lávovými kameňmi. Tento typ masáže svojimi účinkami dokáže uspokojiť aj tých najnáročnejších klientov. Predstavte si teplo sálajúce z vulkanických kameňov, ktoré preniká hlboko do vašich stuhnutých svalov kombinované s masážou. Ide o dokonalé uvoľnenie tela a mysle, zbavuje stresu a napätia, výborne stimuluje krvný obeh a lymfatický systém.</p>
@@ -589,7 +618,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="aromaterapeuticka-masaz">
             <h4>Aromaterapeutická masáž</h4>
             <p>Klasická masáž spojená s účinkami éterických olejov. Pôsobí na telo aj myseľ.</p>
-            <p class="meta">60 min · <em>40 €</em></p>
+            <p class="meta">60 / 90 min · od <em>40 €</em></p>
             <a class="open" href="#aromaterapeuticka-masaz">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Je spojením klasickej masáže s aromaterapiou a je pohladením nielen pre vaše zmysly. Príjemné dotyky i vôňa pôsobia doslova ako balzam na telo i dušu. Dokážu priniesť úľavu a uvoľnenie celému telu. Tak ako sa uvoľní telo, upokojí sa aj naša myseľ.</p>
@@ -599,7 +628,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="ajurvedska-masaz">
             <h4>Ajurvédska masáž (indická)</h4>
             <p>Celotelová masáž s teplými bylinnými olejmi. Podporuje krvný obeh, detoxikáciu, uvoľnenie a tonus pokožky aj svalov.</p>
-            <p class="meta">60 min · <em>40 €</em></p>
+            <p class="meta">60 / 90 min · od <em>40 €</em></p>
             <a class="open" href="#ajurvedska-masaz">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Najväčšou túžbou človeka je žiť zdravý, šťastný a tvorivý život. Z týchto aspektov života je zdravie primárne, pretože bez neho sa človek nemôže cítiť šťastný ani tvorivý.</p>
@@ -639,7 +668,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="kinesio-taping">
             <h4>Kinesio taping</h4>
             <p>Aplikácia elastických pások, ktoré podporujú svaly a kĺby a zmierňujú bolesť.</p>
-            <p class="meta"><em>20 €</em></p>
+            <p class="meta">od <em>15 €</em></p>
             <a class="open" href="#kinesio-taping">Zobraziť detail masáže</a>
           </article>
         </div>
@@ -651,7 +680,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="bukalna-masaz">
             <h4>Bukálna a liftingová masáž tváre <span class="badge">Novinka</span></h4>
             <p>Technika francúzskej kozmetičky Joëlle Ciocco. Uvoľňuje mimické a žuvacie svaly, má liftingový účinok a vyhladzuje vrásky, často už po prvom ošetrení.</p>
-            <p class="meta">60 min · <em>50 €</em></p>
+            <p class="meta">60 min · <em>40 €</em></p>
             <a class="open" href="#bukalna-masaz">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Bukálnu masáž vymyslela francúzska kozmetička a biochemička Joëlle Ciocco. Masáž dokáže oddialiť nutnosť absolvovania botoxu tváre alebo iných invazívnejších zákrokov používaných v kozmetike.</p>
@@ -682,7 +711,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="ajurvedska-masaz-tvare">
             <h4>Ajurvédska masáž tváre</h4>
             <p>Ošetrenie tváre s teplým ajurvédskym olejom. Podporuje regeneráciu pleti, zjemňuje drobné vrásky a rozjasňuje pokožku.</p>
-            <p class="meta">90 min · <em>62 €</em></p>
+            <p class="meta">20 min · <em>15 €</em></p>
             <a class="open" href="#ajurvedska-masaz-tvare">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Ájurvédske ošetrenie tváre pomáha regenerácii pleti. Masáž prebieha v polohe ležmo. Terapeut aplikuje na tvár teplý ájurvédsky olej, jemne masíruje pokožku a následne vykoná masáž tváre. Masáž tváre stimuluje mimické svaly, odstraňuje z tváre napätie, redukuje jemné vrásky, spomaľuje proces starnutia a rozjasňuje pleť.</p>
@@ -700,11 +729,17 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="lymfomasaz-tvare">
             <h4>Kozmetická lymfomasáž tváre</h4>
             <p>Masáž len končekmi prstov, bez oleja a kozmetiky. Uľavuje pri bolestiach hlavy, únave očí a stuhnutej šiji, odstraňuje opuchy.</p>
-            <p class="meta">cena podľa dohody</p>
+            <p class="meta">45 min · <em>30 €</em></p>
             <a class="open" href="#lymfomasaz-tvare">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Uvoľňuje bolesti hlavy, pomáha pri migrenóznych stavoch, zmierňuje očné napätie, stuhnutosť krku a ramien. Pôsobí relaxačne a protistresovo. Je to najúčinnejšia kozmetická masáž na odstránenie vačkov, jaziev, opuchov a vrások. Rýchle odplavenie únavových a odpadových látok najmä z kože a podkožia, s účinkom jej regenerácie, sa robí bez kozmetických prípravkov, krémov či oleja, teda iba dotykom prstov terapeuta na vašej tvári.</p>
             </div>
+          </article>
+          <article class="service" id="lymfomasaz-tvare-dermo">
+            <h4>Lymfomasáž tváre prístrojom Dermo V4</h4>
+            <p>Prístrojová lymfodrenáž tváre, ktorá pomáha odstrániť opuchy a vačky a osvieži unavenú pleť.</p>
+            <p class="meta">30 min · <em>20 €</em></p>
+            <a class="open" href="#lymfomasaz-tvare-dermo">Zobraziť detail masáže</a>
           </article>
         </div>
       </div>
@@ -713,9 +748,9 @@ html.modal-open { overflow: hidden; }
         <h3>Lymfa a postava</h3>
         <div class="services">
           <article class="service" id="lymfomasaz">
-            <h4>Lymfomasáž ručná celotelová</h4>
+            <h4>Lymfomasáž ručná</h4>
             <p>Jemná technika na podporu lymfatického systému. Pomáha pri únave a opuchoch nôh, zadržiavaní vody a celulitíde.</p>
-            <p class="meta">60 min · <em>40 €</em></p>
+            <p class="meta">60 – 180 min · od <em>40 €</em></p>
             <a class="open" href="#lymfomasaz">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Lymfatický systém je neoddeliteľnou súčasťou imunitného systému človeka. Absorbuje prebytočné tekutiny a zabezpečuje ich návrat do krvného riečiska, odstraňuje jedovaté látky vznikajúce v priebehu metabolických procesov v organizme alebo toxické látky, ktoré do organizmu vstupujú z vonkajšieho prostredia. Ak lymfatický systém nefunguje správne, dochádza v podkoží k hromadeniu tuku, vody a odpadových látok. Prejavuje sa to ako nenápadná únava nôh, neskôr i celého tela, opuchmi členkov, lýtok, stehien.</p>
@@ -730,7 +765,7 @@ html.modal-open { overflow: hidden; }
           <article class="service" id="pristrojova-lymfomasaz">
             <h4>Prístrojová lymfomasáž</h4>
             <p>Tlaková terapia, ktorá aktivuje spätný obeh krvi a lymfy a pomáha telu zbaviť sa nadbytočných tekutín.</p>
-            <p class="meta">20 – 120 min · od <em>15 €</em></p>
+            <p class="meta">30 – 120 min · od <em>15 €</em></p>
             <a class="open" href="#pristrojova-lymfomasaz">Zobraziť detail masáže</a>
             <div class="full" hidden>
               <p>Tlaková terapia predstavuje metódu široko používanú v oblasti angiológie (náuka o cievnom systéme), kozmetickom lekárstve, vo fyzioterapii a kozmetike. Jej aplikácia spôsobuje aktiváciu spätného obehu (cievneho a lymfatického), stimuluje spätné vstrebávanie medzitkanivových tekutín a ich drenáž smerom k organickým filtrom.</p>
@@ -782,27 +817,38 @@ html.modal-open { overflow: hidden; }
             <tr><td>Reflexná masáž chodidiel</td><td class="time">60 min</td><td class="price">40 €</td></tr>
             <tr><td rowspan="2">Banková masáž</td><td class="time">45 min</td><td class="price">30 €</td></tr>
             <tr class="cont"><td class="time">60 min</td><td class="price">36 €</td></tr>
-            <tr><td>Masáž lávovými kameňmi</td><td class="time">60 min</td><td class="price">42 €</td></tr>
-            <tr><td>Aromaterapeutická masáž</td><td class="time">60 min</td><td class="price">40 €</td></tr>
-            <tr><td>Ajurvédska masáž (indická)</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td rowspan="2">Masáž lávovými kameňmi</td><td class="time">60 min</td><td class="price">42 €</td></tr>
+            <tr class="cont"><td class="time">90 min</td><td class="price">62 €</td></tr>
+            <tr><td rowspan="2">Aromaterapeutická masáž</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr class="cont"><td class="time">90 min</td><td class="price">60 €</td></tr>
+            <tr><td rowspan="2">Ajurvédska masáž (indická)</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr class="cont"><td class="time">90 min</td><td class="price">60 €</td></tr>
             <tr><td>Maderoterapia</td><td class="time">50 min</td><td class="price">35 €</td></tr>
-            <tr><td>Kinesio taping</td><td class="time">–</td><td class="price">20 €</td></tr>
+            <tr><td>Kinesio taping<span class="var">rameno</span></td><td class="time">–</td><td class="price">20 €</td></tr>
+            <tr class="cont"><td><span class="var">koleno</span></td><td class="time">–</td><td class="price">15 €</td></tr>
+            <tr class="cont"><td><span class="var">krížová oblasť</span></td><td class="time">–</td><td class="price">20 €</td></tr>
             <tr class="cat"><th colspan="3">Tvár a hlava</th></tr>
-            <tr><td>Bukálna a liftingová masáž tváre</td><td class="time">60 min</td><td class="price">50 €</td></tr>
-            <tr><td>Champi, indická masáž hlavy</td><td class="time">60 min</td><td class="price">40 €</td></tr>
-            <tr><td>Ajurvédska masáž tváre</td><td class="time">90 min</td><td class="price">62 €</td></tr>
+            <tr><td>Bukálna a liftingová masáž tváre</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td>Champi, indická antistresová masáž hlavy</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr><td>Ajurvédska masáž tváre</td><td class="time">20 min</td><td class="price">15 €</td></tr>
             <tr><td>Maderoterapia tváre</td><td class="time">30 min</td><td class="price">20 €</td></tr>
+            <tr><td>Kozmetická lymfomasáž tváre ručná</td><td class="time">45 min</td><td class="price">30 €</td></tr>
+            <tr><td>Lymfomasáž tváre prístrojom Dermo V4</td><td class="time">30 min</td><td class="price">20 €</td></tr>
             <tr class="cat"><th colspan="3">Lymfa a postava</th></tr>
-            <tr><td>Lymfomasáž ručná celotelová</td><td class="time">60 min</td><td class="price">40 €</td></tr>
-            <tr><td rowspan="4">Prístrojová lymfomasáž</td><td class="time">20 min</td><td class="price">15 €</td></tr>
-            <tr class="cont"><td class="time">30 min</td><td class="price">15 €</td></tr>
-            <tr class="cont"><td class="time">60 min</td><td class="price">25 €</td></tr>
-            <tr class="cont"><td class="time">120 min</td><td class="price">50 €</td></tr>
-            <tr><td rowspan="2">Kavitácia + lymfoošetrenie Dermo V4</td><td class="time">40 min</td><td class="price">40 €</td></tr>
-            <tr class="cont"><td class="time">60 min</td><td class="price">45 €</td></tr>
-            <tr><td rowspan="3">Anticelulitídové ošetrenie Dermo V4</td><td class="time">20 min</td><td class="price">10 €</td></tr>
-            <tr class="cont"><td class="time">40 min</td><td class="price">25 €</td></tr>
-            <tr class="cont"><td class="time">60 min</td><td class="price">35 €</td></tr>
+            <tr><td rowspan="3">Lymfomasáž ručná čiastočná</td><td class="time">60 min</td><td class="price">40 €</td></tr>
+            <tr class="cont"><td class="time">90 min</td><td class="price">60 €</td></tr>
+            <tr class="cont"><td class="time">120 min</td><td class="price">79 €</td></tr>
+            <tr><td>Lymfomasáž ručná celotelová</td><td class="time">180 min</td><td class="price">100 €</td></tr>
+            <tr><td>Prístrojová lymfomasáž (presoterapia)<span class="var">nohy, brucho, ruky</span></td><td class="time">30 min</td><td class="price">15 €</td></tr>
+            <tr class="cont"><td></td><td class="time">60 min</td><td class="price">25 €</td></tr>
+            <tr class="cont"><td></td><td class="time">120 min</td><td class="price">50 €</td></tr>
+            <tr><td>Kavitácia + lymfoošetrenie Dermo V4<span class="var">brucho</span></td><td class="time">40 min</td><td class="price">40 €</td></tr>
+            <tr class="cont"><td><span class="var">vnútorná časť stehien</span></td><td class="time">60 min</td><td class="price">45 €</td></tr>
+            <tr class="cont"><td><span class="var">stehná, zadok</span></td><td class="time">60 min</td><td class="price">45 €</td></tr>
+            <tr><td>Anticelulitídové ošetrenie Dermo V4<span class="var">brucho</span></td><td class="time">20 min</td><td class="price">10 €</td></tr>
+            <tr class="cont"><td><span class="var">ruky</span></td><td class="time">20 min</td><td class="price">10 €</td></tr>
+            <tr class="cont"><td><span class="var">stehná, zadok, lýtka, brucho</span></td><td class="time">40 min</td><td class="price">25 €</td></tr>
+            <tr class="cont"><td><span class="var">brucho, stehná, zadok, lýtka, ruky</span></td><td class="time">60 min</td><td class="price">35 €</td></tr>
           </tbody>
         </table>
       </div>
@@ -1019,7 +1065,7 @@ html.modal-open { overflow: hidden; }
 </div>
 <script>
 (function () {
-  var DATA = {"klasicka-masaz": {"img": ["klasicka.jpg"], "facts": [["Vhodné pri", "bolestiach chrbta a šije, stuhnutých svaloch, sedavom zamestnaní, únave a strese"], ["Účinky", "uvoľní svalové napätie, zlepší prekrvenie, odstráni únavu a pôsobí proti stresu"], ["Priebeh", "v ľahu na masážnom lôžku, s masážnym olejom. Čiastočná masáž je zameraná na chrbát a šiju, celotelová aj na končatiny"], ["Odporúčanie", "preventívne raz za 2 až 4 týždne, pri problémoch častejšie"]], "prices": [["čiastočná", "45 min", "30 €"], ["celotelová", "60 min", "40 €"], ["celotelová", "75 min", "45 €"], ["celotelová", "90 min", "60 €"], ["celotelová", "120 min", "79 €"]]}, "lavove-kamene": {"img": ["lavove-kamene.jpg"], "facts": [["Vhodné pri", "stuhnutých svaloch, únave, strese a v chladných mesiacoch"], ["Účinky", "teplo prehreje svaly do hĺbky, uvoľní telo aj myseľ a podporí krvný obeh a lymfatický systém"], ["Priebeh", "nahriate lávové kamene sa prikladajú na telo a masíruje sa nimi spolu s rukami"], ["Po masáži", "doplňte tekutiny, najlepšie čistú vodu alebo bylinkový čaj"]], "prices": [["", "60 min", "42 €"]]}, "bankova-masaz": {"img": ["bankova.jpg"], "facts": [["Vhodné pri", "stuhnutom chrbte, blokádach chrbtice, bolestiach hlavy, chronickej únave a celulitíde"], ["Účinky", "uvoľní hlboké vrstvy svalov, zlepší prekrvenie a podporí čistenie organizmu"], ["Priebeh", "mierne nahriate sklenené banky sa podtlakom prisajú na pokožku a pôsobia na vybrané miesta"], ["Dobré vedieť", "po bankovaní môžu na koži niekoľko dní ostať stopy podobné modrinám"]], "prices": [["", "45 min", "30 €"], ["", "60 min", "36 €"]]}, "aromaterapeuticka-masaz": {"img": ["aromaterapia.jpg"], "facts": [["Vhodné pri", "strese, napätí, únave a nespavosti"], ["Účinky", "dotyky a vôňa éterických olejov uvoľnia telo a upokoja myseľ"], ["Priebeh", "klasická masáž s esenciálnymi olejmi, ktoré vyberieme podľa vašej nálady a potreby"]], "prices": [["", "60 min", "40 €"]]}, "ajurvedska-masaz": {"img": ["ajurvedska.jpg"], "facts": [["Vhodné pri", "únave, strese, suchej pokožke a ako pravidelná starostlivosť o telo"], ["Účinky", "podporuje krvný obeh a vylučovanie toxínov, dodá pleti hebkosť a svalom tonus"], ["Priebeh", "celotelová masáž s teplými bylinnými olejmi"]], "prices": [["", "60 min", "40 €"]]}, "reflexna-masaz-chodidiel": {"img": ["reflexna.jpg"], "facts": [["Vhodné pri", "strese, napätí a ako podpora celkovej rovnováhy organizmu"], ["Účinky", "uvoľňuje, zlepšuje krvný obeh a podporuje samoliečebné schopnosti tela"], ["Priebeh", "tlakom a trením sa masírujú reflexné body na chodidle, ktoré zodpovedajú jednotlivým orgánom"]], "prices": [["", "60 min", "40 €"]]}, "maderoterapia": {"img": ["maderoterapia-valcek.jpg", "maderoterapia-drevo.jpg", "maderoterapia-naradie.jpg"], "facts": [["Vhodné pri", "celulitíde, ukladaní tuku na bruchu, stehnách a bokoch, zadržiavaní vody"], ["Účinky", "stimuluje lymfatický systém, spevňuje a vyrovnáva pokožku, formuje postavu"], ["Priebeh", "najprv ručná masáž na prípravu pokožky, potom masáž drevenými valčekmi a pomôckami"], ["Odporúčanie", "5 až 10 sedení v dvoch sériách"]], "prices": [["", "50 min", "35 €"]]}, "kinesio-taping": {"img": [], "facts": [["Vhodné pri", "preťažených svaloch a kĺboch, po úrazoch a pri športe"], ["Účinky", "elastické pásky podporujú svaly a kĺby a zmierňujú bolesť bez obmedzenia pohybu"], ["Priebeh", "páska sa nalepí na kožu v smere svalu a nosí sa niekoľko dní"]], "prices": [["", "", "20 €"]]}, "bukalna-masaz": {"img": ["lymfomasaz-tvare.jpg"], "facts": [["Vhodné pri", "vráskach, ochabnutej pleti, opuchoch pod očami, napätí v čeľusti a škrípaní zubami"], ["Účinky", "uvoľní mimické a žuvacie svaly, vypne pleť, liftingový efekt často už po prvej terapii"], ["Priebeh", "masáž z vonkajšej aj vnútornej strany ústnej dutiny v hygienických rukaviciach, v kombinácii s lymfaticko-liftingovou masážou tváre a dekoltu"], ["Odporúčanie", "opakovať v pravidelných intervaloch"]], "prices": [["", "60 min", "50 €"]]}, "champi": {"img": ["relax.jpg"], "facts": [["Vhodné pri", "bolestiach hlavy a krku, strese, nespavosti, sedavom zamestnaní"], ["Účinky", "uvoľní napätie, upokojí, stimuluje vlasové korienky a zlepšuje kvalitu vlasov"], ["Priebeh", "v sede na stoličke; chrbát s olejom, vlasová časť nasucho. Na želanie aj olejový kúpeľ vlasov"]], "prices": [["", "60 min", "40 €"]]}, "ajurvedska-masaz-tvare": {"img": ["ajurvedska-tvar.jpg"], "facts": [["Vhodné pri", "unavenej pleti, jemných vráskach a napätí v tvári"], ["Účinky", "regeneruje a rozjasňuje pleť, uvoľní mimické svaly, spomaľuje starnutie pokožky"], ["Priebeh", "v ľahu, s teplým ájurvédskym olejom"]], "prices": [["", "90 min", "62 €"]]}, "maderoterapia-tvare": {"img": ["maderoterapia-tvar.jpg"], "facts": [["Vhodné pri", "vráskach, vačkoch pod očami, druhej brade a ochabnutej pleti"], ["Účinky", "prekrví pokožku a podporí tvorbu kolagénu a elastínu, tvár pôsobí sviežo"], ["Priebeh", "masáž tváre malými drevenými valčekmi"]], "prices": [["", "30 min", "20 €"]]}, "lymfomasaz-tvare": {"img": ["lymfomasaz-tvare.jpg"], "facts": [["Vhodné pri", "opuchoch, vačkoch, jazvách a vráskach, bolestiach hlavy a migréne"], ["Účinky", "odplaví odpadové látky z kože a podkožia, pôsobí relaxačne a protistresovo"], ["Priebeh", "bez kozmetiky, krémov a oleja, iba dotykom prstov terapeuta"]], "prices": []}, "lymfomasaz": {"img": ["lymfomasaz.jpg"], "facts": [["Vhodné pri", "celulitíde, opuchoch, ťažkých nohách, únave a po operáciách"], ["Účinky", "aktivuje pohyb lymfy, zmenšuje opuchy, prečisťuje organizmus a posilňuje imunitu"], ["Priebeh", "jemné, pomalé a presne definované ťahy a tlaky v smere toku lymfy"]], "prices": [["", "60 min", "40 €"]]}, "pristrojova-lymfomasaz": {"img": [], "facts": [["Vhodné pri", "unavených nohách, opuchoch, zadržiavaní vody, celulitíde"], ["Účinky", "aktivuje spätný obeh krvi a lymfy a pomáha telu zbaviť sa nadbytočných tekutín"], ["Priebeh", "končatiny sa vložia do špeciálnych nohavíc či rukávov so vzduchovými komorami, ktoré sa postupne nafukujú"], ["Odporúčanie", "20 až 40 minút, 2 až 3-krát týždenne"]], "prices": [["", "20 min", "15 €"], ["", "30 min", "15 €"], ["", "60 min", "25 €"], ["", "120 min", "50 €"]]}, "kavitacia": {"img": [], "facts": [["Vhodné pri", "formovaní postavy a lokálnych tukových zásobách"], ["Priebeh", "prístrojové ošetrenie spojené s lymfodrenážou"]], "prices": [["", "40 min", "40 €"], ["", "60 min", "45 €"]]}, "anticelulitidove-osetrenie": {"img": [], "facts": [["Vhodné pri", "celulitíde a ochabnutej pokožke"], ["Priebeh", "prístrojové ošetrenie zamerané na pevnosť pokožky"]], "prices": [["", "20 min", "10 €"], ["", "40 min", "25 €"], ["", "60 min", "35 €"]]}};
+  var DATA = {"klasicka-masaz": {"img": ["klasicka.jpg"], "facts": [["Vhodné pri", "bolestiach chrbta a šije, stuhnutých svaloch, sedavom zamestnaní, únave a strese"], ["Účinky", "uvoľní svalové napätie, zlepší prekrvenie, odstráni únavu a pôsobí proti stresu"], ["Priebeh", "v ľahu na masážnom lôžku, s masážnym olejom. Čiastočná masáž je zameraná na chrbát a šiju, celotelová aj na končatiny"], ["Odporúčanie", "preventívne raz za 2 až 4 týždne, pri problémoch častejšie"]], "prices": [["čiastočná", "45 min", "30 €"], ["celotelová", "60 min", "40 €"], ["celotelová", "75 min", "45 €"], ["celotelová", "90 min", "60 €"], ["celotelová", "120 min", "79 €"]]}, "lavove-kamene": {"img": ["lavove-kamene.jpg"], "facts": [["Vhodné pri", "stuhnutých svaloch, únave, strese a v chladných mesiacoch"], ["Účinky", "teplo prehreje svaly do hĺbky, uvoľní telo aj myseľ a podporí krvný obeh a lymfatický systém"], ["Priebeh", "nahriate lávové kamene sa prikladajú na telo a masíruje sa nimi spolu s rukami"], ["Po masáži", "doplňte tekutiny, najlepšie čistú vodu alebo bylinkový čaj"]], "prices": [["", "60 min", "42 €"], ["", "90 min", "62 €"]]}, "bankova-masaz": {"img": ["bankova.jpg"], "facts": [["Vhodné pri", "stuhnutom chrbte, blokádach chrbtice, bolestiach hlavy, chronickej únave a celulitíde"], ["Účinky", "uvoľní hlboké vrstvy svalov, zlepší prekrvenie a podporí čistenie organizmu"], ["Priebeh", "mierne nahriate sklenené banky sa podtlakom prisajú na pokožku a pôsobia na vybrané miesta"], ["Dobré vedieť", "po bankovaní môžu na koži niekoľko dní ostať stopy podobné modrinám"]], "prices": [["", "45 min", "30 €"], ["", "60 min", "36 €"]]}, "aromaterapeuticka-masaz": {"img": ["aromaterapia.jpg"], "facts": [["Vhodné pri", "strese, napätí, únave a nespavosti"], ["Účinky", "dotyky a vôňa éterických olejov uvoľnia telo a upokoja myseľ"], ["Priebeh", "klasická masáž s esenciálnymi olejmi, ktoré vyberieme podľa vašej nálady a potreby"]], "prices": [["", "60 min", "40 €"], ["", "90 min", "60 €"]]}, "ajurvedska-masaz": {"img": ["ajurvedska.jpg"], "facts": [["Vhodné pri", "únave, strese, suchej pokožke a ako pravidelná starostlivosť o telo"], ["Účinky", "podporuje krvný obeh a vylučovanie toxínov, dodá pleti hebkosť a svalom tonus"], ["Priebeh", "celotelová masáž s teplými bylinnými olejmi"]], "prices": [["", "60 min", "40 €"], ["", "90 min", "60 €"]]}, "reflexna-masaz-chodidiel": {"img": ["reflexna.jpg"], "facts": [["Vhodné pri", "strese, napätí a ako podpora celkovej rovnováhy organizmu"], ["Účinky", "uvoľňuje, zlepšuje krvný obeh a podporuje samoliečebné schopnosti tela"], ["Priebeh", "tlakom a trením sa masírujú reflexné body na chodidle, ktoré zodpovedajú jednotlivým orgánom"]], "prices": [["", "60 min", "40 €"]]}, "maderoterapia": {"img": ["maderoterapia-valcek.jpg", "maderoterapia-drevo.jpg", "maderoterapia-naradie.jpg"], "facts": [["Vhodné pri", "celulitíde, ukladaní tuku na bruchu, stehnách a bokoch, zadržiavaní vody"], ["Účinky", "stimuluje lymfatický systém, spevňuje a vyrovnáva pokožku, formuje postavu"], ["Priebeh", "najprv ručná masáž na prípravu pokožky, potom masáž drevenými valčekmi a pomôckami"], ["Odporúčanie", "5 až 10 sedení v dvoch sériách"]], "prices": [["", "50 min", "35 €"]]}, "kinesio-taping": {"img": [], "facts": [["Vhodné pri", "preťažených svaloch a kĺboch, po úrazoch a pri športe"], ["Účinky", "elastické pásky podporujú svaly a kĺby a zmierňujú bolesť bez obmedzenia pohybu"], ["Priebeh", "páska sa nalepí na kožu v smere svalu a nosí sa niekoľko dní"]], "prices": [["rameno", "", "20 €"], ["koleno", "", "15 €"], ["krížová oblasť", "", "20 €"]]}, "bukalna-masaz": {"img": ["lymfomasaz-tvare.jpg"], "facts": [["Vhodné pri", "vráskach, ochabnutej pleti, opuchoch pod očami, napätí v čeľusti a škrípaní zubami"], ["Účinky", "uvoľní mimické a žuvacie svaly, vypne pleť, liftingový efekt často už po prvej terapii"], ["Priebeh", "masáž z vonkajšej aj vnútornej strany ústnej dutiny v hygienických rukaviciach, v kombinácii s lymfaticko-liftingovou masážou tváre a dekoltu"], ["Odporúčanie", "opakovať v pravidelných intervaloch"]], "prices": [["", "60 min", "40 €"]]}, "champi": {"img": ["relax.jpg"], "facts": [["Vhodné pri", "bolestiach hlavy a krku, strese, nespavosti, sedavom zamestnaní"], ["Účinky", "uvoľní napätie, upokojí, stimuluje vlasové korienky a zlepšuje kvalitu vlasov"], ["Priebeh", "v sede na stoličke; chrbát s olejom, vlasová časť nasucho. Na želanie aj olejový kúpeľ vlasov"]], "prices": [["", "60 min", "40 €"]]}, "ajurvedska-masaz-tvare": {"img": ["ajurvedska-tvar.jpg"], "facts": [["Vhodné pri", "unavenej pleti, jemných vráskach a napätí v tvári"], ["Účinky", "regeneruje a rozjasňuje pleť, uvoľní mimické svaly, spomaľuje starnutie pokožky"], ["Priebeh", "v ľahu, s teplým ájurvédskym olejom"]], "prices": [["", "20 min", "15 €"]]}, "maderoterapia-tvare": {"img": ["maderoterapia-tvar.jpg"], "facts": [["Vhodné pri", "vráskach, vačkoch pod očami, druhej brade a ochabnutej pleti"], ["Účinky", "prekrví pokožku a podporí tvorbu kolagénu a elastínu, tvár pôsobí sviežo"], ["Priebeh", "masáž tváre malými drevenými valčekmi"]], "prices": [["", "30 min", "20 €"]]}, "lymfomasaz-tvare": {"img": ["lymfomasaz-tvare.jpg"], "facts": [["Vhodné pri", "opuchoch, vačkoch, jazvách a vráskach, bolestiach hlavy a migréne"], ["Účinky", "odplaví odpadové látky z kože a podkožia, pôsobí relaxačne a protistresovo"], ["Priebeh", "bez kozmetiky, krémov a oleja, iba dotykom prstov terapeuta"]], "prices": [["", "45 min", "30 €"]]}, "lymfomasaz": {"img": ["lymfomasaz.jpg"], "facts": [["Vhodné pri", "celulitíde, opuchoch, ťažkých nohách, únave a po operáciách"], ["Účinky", "aktivuje pohyb lymfy, zmenšuje opuchy, prečisťuje organizmus a posilňuje imunitu"], ["Priebeh", "jemné, pomalé a presne definované ťahy a tlaky v smere toku lymfy"]], "prices": [["čiastočná", "60 min", "40 €"], ["čiastočná", "90 min", "60 €"], ["čiastočná", "120 min", "79 €"], ["celotelová", "180 min", "100 €"]]}, "pristrojova-lymfomasaz": {"img": [], "facts": [["Vhodné pri", "unavených nohách, opuchoch, zadržiavaní vody, celulitíde"], ["Účinky", "aktivuje spätný obeh krvi a lymfy a pomáha telu zbaviť sa nadbytočných tekutín"], ["Priebeh", "končatiny sa vložia do špeciálnych nohavíc či rukávov so vzduchovými komorami, ktoré sa postupne nafukujú"], ["Oblasti", "nohy, brucho, ruky"]], "prices": [["", "30 min", "15 €"], ["", "60 min", "25 €"], ["", "120 min", "50 €"]]}, "kavitacia": {"img": [], "facts": [["Vhodné pri", "formovaní postavy a lokálnych tukových zásobách"], ["Priebeh", "prístrojové ošetrenie spojené s lymfodrenážou"]], "prices": [["brucho", "40 min", "40 €"], ["vnútorná časť stehien", "60 min", "45 €"], ["stehná, zadok", "60 min", "45 €"]]}, "anticelulitidove-osetrenie": {"img": [], "facts": [["Vhodné pri", "celulitíde a ochabnutej pokožke"], ["Priebeh", "prístrojové ošetrenie zamerané na pevnosť pokožky"]], "prices": [["brucho", "20 min", "10 €"], ["ruky", "20 min", "10 €"], ["stehná, zadok, lýtka, brucho", "40 min", "25 €"], ["brucho, stehná, zadok, lýtka, ruky", "60 min", "35 €"]]}, "lymfomasaz-tvare-dermo": {"img": [], "facts": [["Vhodné pri", "opuchoch tváre, vačkoch pod očami a unavenej pleti"], ["Priebeh", "jemná lymfodrenáž tváre prístrojom Dermo V4"]], "prices": [["", "30 min", "20 €"]]}};
   var modal = document.getElementById('modal');
   var win = modal.querySelector('.modal-win');
   var lastFocus = null;
