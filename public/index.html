@@ -518,6 +518,13 @@ html.modal-open { overflow: hidden; }
 .m-side .btn.primary, .cookie-bar .btn.primary { background: var(--accent); color: #FFFFFF; }
 .cookie-bar .btn { padding: .55rem 1.1rem; cursor: pointer; font: inherit; font-weight: 600; }
 .hero-logo.on-light { display: block; }
+.adm { display: flex; gap: .5rem; }
+.adm form { margin: 0; }
+.adm a, .adm button { display: inline-flex; align-items: center; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer; min-height: 40px; padding: .3rem 1rem; border-radius: 999px; border: 1.5px solid var(--accent); background: transparent; color: var(--accent); text-decoration: none; }
+.adm #a-cal { background: var(--accent); color: #FFFFFF; }
+:root[data-theme="dark"] .adm #a-cal { color: #2A0D18; }
+.adm [hidden] { display: none; }
+.adm a:focus-visible, .adm button:focus-visible { outline: 3px solid var(--oil); outline-offset: 3px; }
 </style>
 </head>
 <body>
@@ -534,6 +541,8 @@ html.modal-open { overflow: hidden; }
         <li><a href="#kontakt">Kontakt</a></li>
       </ul>
     </nav>
+    <!-- vstup do administrácie; značka salon_admin hovorí len, ktoré tlačidlá ukázať, prístup k údajom nedáva -->
+    <div class="adm"><a id="a-in" rel="nofollow" href="https://admin.masaznysalonangelika.sk/">Admin</a><a id="a-cal" rel="nofollow" href="https://admin.masaznysalonangelika.sk/" hidden>Kalendár</a><form id="a-out" method="post" action="https://admin.masaznysalonangelika.sk/api/odhlasit" hidden><button>Odhlásiť sa</button></form></div>
   </div>
 </header>
 
@@ -1149,5 +1158,14 @@ html.modal-open { overflow: hidden; }
 })();
 </script>
 </div>
+<script>
+(function () {
+  var show = function () {
+    var on = /(?:^|;\s*)salon_admin=1(?:;|$)/.test(document.cookie);
+    document.getElementById('a-in').hidden = on; document.getElementById('a-cal').hidden = document.getElementById('a-out').hidden = !on;
+  };
+  show(); addEventListener('pageshow', show); document.addEventListener('visibilitychange', show);
+})();
+</script>
 </body>
 </html>
