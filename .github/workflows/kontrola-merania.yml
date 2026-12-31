@@ -19,7 +19,7 @@ jobs:
       contents: read
       issues: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
       - name: Overiť, že web odošle návštevu
         env:

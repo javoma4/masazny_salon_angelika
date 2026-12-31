@@ -70,7 +70,7 @@ async function check() {
 (async () => {
   if (process.env.WAIT_DEPLOY) await waitForDeploy();
   for (let attempt = 1; ; attempt++) {
-    try { return await check(); } catch (e) {
+    try { await check(); process.exit(0); } catch (e) {
       if (attempt === 3) throw e;
       console.log(`Pokus ${attempt} zlyhal: ${e.message}`);
       await sleep(10000);
