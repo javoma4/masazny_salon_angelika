@@ -1,0 +1,41 @@
+name: Kontrola merania návštevnosti
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  meranie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Overiť, že web odošle návštevu
+        env:
+          CHROME_CHANNEL: chrome
+          CSP_FROM_REPO: ${{ github.event_name == 'pull_request' && '1' || '' }}
+          WAIT_DEPLOY: ${{ github.event_name == 'push' && '1' || '' }}
+          SEND: ${{ github.event_name != 'schedule' && '1' || '' }}
+        run: node .github/scripts/kontrola-merania.js
+      - name: Upozorniť na nefunkčné meranie
+        if: failure() && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Meranie návštevnosti webu nefunguje
+        run: |
+          open=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --json title --jq "[.[] | select(.title == \"$TITLE\")] | length")
+          if [ "$open" = "0" ]; then
+            gh issue create -R "$GITHUB_REPOSITORY" --title "$TITLE" --assignee "$GITHUB_REPOSITORY_OWNER" \
+              --body "Kontrola zistila, že web neodosiela návštevy do Cloudflare Web Analytics. Podrobnosti: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi
